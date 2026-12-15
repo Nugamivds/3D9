@@ -435,21 +435,45 @@
                         </span>
                     </div>
 
-                    <!-- PRECIO FINAL SUGERIDO -->
+                    <!-- PRECIO FINAL SUGERIDO O MANUAL EDITABLE -->
                     <div class="bg-gradient-to-b from-amber-500/15 via-yellow-600/10 to-transparent border border-goldPrimary/40 rounded-2xl p-5 text-center mb-5 shadow-inner">
-                        <p id="primary-price-label" class="text-xs uppercase tracking-widest text-amber-200/80 mb-1">
-                            Precio por Unidad (c/u)
-                        </p>
-                        <div id="unit-price-display" class="text-4xl sm:text-5xl font-extrabold text-gold-gradient tracking-tight py-1">
-                            $0
+                        <div class="flex items-center justify-center gap-2 mb-1.5">
+                            <label for="unit-price-input" id="primary-price-label" class="text-xs uppercase tracking-widest text-amber-200/80">
+                                Precio por Unidad (c/u)
+                            </label>
+                            <span id="manual-price-badge" class="hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldPrimary/20 border border-goldPrimary/60 text-goldLight">
+                                ✏️ Precio Manual Activo
+                            </span>
                         </div>
 
-                        <div id="batch-total-box" class="mt-3 pt-3 border-t border-goldMetallic/25 flex items-center justify-between text-xs sm:text-sm px-2">
-                            <span id="batch-total-label" class="text-amber-200/75">Total del lote (1 pieza):</span>
-                            <span id="final-price-display" class="font-extrabold text-goldLight text-base">$0</span>
+                        <!-- Input editable para Precio por Unidad -->
+                        <div class="relative max-w-[260px] mx-auto my-1">
+                            <span class="currency-prefix pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-2xl sm:text-3xl font-extrabold text-goldPrimary">$</span>
+                            <input type="number" id="unit-price-input" min="0" step="any" value="0" aria-label="Precio por unidad editable"
+                                   class="w-full pl-11 pr-4 py-2 rounded-2xl bg-black/55 hover:bg-black/75 focus:bg-black/85 border border-goldMetallic/40 focus:border-goldPrimary text-center text-3xl sm:text-4xl font-extrabold text-goldLight focus:text-white tracking-tight transition-all focus:outline-none focus:ring-2 focus:ring-goldPrimary/30">
                         </div>
 
-                        <p id="total-weight-time-summary" class="text-[11px] text-amber-100/55 mt-2">
+                        <!-- Total del lote editable -->
+                        <div id="batch-total-box" class="mt-3 pt-3 border-t border-goldMetallic/25 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm px-2">
+                            <label for="batch-total-input" id="batch-total-label" class="text-amber-200/80 font-medium">
+                                Total del lote (1 pieza):
+                            </label>
+                            <div class="relative w-36 sm:w-44">
+                                <span class="currency-prefix pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-goldPrimary">$</span>
+                                <input type="number" id="batch-total-input" min="0" step="any" value="0" aria-label="Total del lote editable"
+                                       class="w-full pl-7 pr-3 py-1.5 rounded-xl bg-black/55 hover:bg-black/75 focus:bg-black/85 border border-goldMetallic/40 focus:border-goldPrimary text-right text-base font-extrabold text-goldLight focus:text-white transition-all focus:outline-none focus:ring-2 focus:ring-goldPrimary/30">
+                            </div>
+                        </div>
+
+                        <!-- Botón para volver al cálculo automático cuando el precio es manual -->
+                        <div id="reset-manual-price-wrap" class="hidden mt-3 pt-2.5 border-t border-goldMetallic/15 flex items-center justify-center">
+                            <button type="button" id="reset-manual-price-btn"
+                                    class="touch-manipulation inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-goldPrimary/50 text-[11px] font-bold text-goldLight transition-colors cursor-pointer">
+                                <span>🔄</span> Volver a cálculo automático
+                            </button>
+                        </div>
+
+                        <p id="total-weight-time-summary" class="text-[11px] text-amber-100/55 mt-2.5">
                             45g totales (45g c/u) · 2h 30m
                         </p>
                     </div>
@@ -1115,235 +1139,58 @@
             let appSettings = loadSettings();
             let savedQuotes = loadSavedQuotes();
             let liveSplitsOverridden = false;
+            let manualPriceMode = null; // null | 'unit' | 'total'
+            let manualUnitPriceValue = 0;
+            let manualTotalPriceValue = 0;
             let currentCalculatedState = null;
             let activeWithdrawKey = null;
             let toastTimeout = null;
             let isInitialized = false;
 
             function showToast(message, icon) {
-                const toast = $('toast');
-                const toastMsg = $('toast-message');
-                const toastIcon = $('toast-icon');
-                if (!toast || !toastMsg || !toastIcon) return;
-
-                toastMsg.textContent = message;
-                toastIcon.textContent = icon || '✨';
-                toast.classList.remove('opacity-0', 'translate-y-4');
-                toast.classList.add('opacity-100', 'translate-y-0');
-
-                clearTimeout(toastTimeout);
-                toastTimeout = setTimeout(() => {
-                    toast.classList.remove('opacity-100', 'translate-y-0');
-                    toast.classList.add('opacity-0', 'translate-y-4');
-                }, 2600);
-            }
-
-            function formatMoney(amount, includeCode) {
-                const sym = appSettings.currency || '$';
-                const rounded = Math.round(Number(amount) || 0);
-                const formatted = rounded.toLocaleString('es-AR', {
-                    minimumFractionDigits: 0,
-                    maximumFractionDigits: 0
-                });
-                const suffix = (includeCode && sym === '$') ? ' ARS' : '';
-                return sym + formatted + suffix;
-            }
-
-            function roundToHundred(amount) {
-                return Math.round((Number(amount) || 0) / 100) * 100;
-            }
-
-            function updateCurrencyPrefixes() {
-                document.querySelectorAll('.currency-prefix').forEach(el => {
-                    el.textContent = appSettings.currency || '$';
-                });
-            }
-
-            function syncDivisionLabels(sourceInput) {
-                document.querySelectorAll('.div-label-input').forEach(inp => {
-                    const key = inp.dataset.divKey;
-                    if (key && inp !== sourceInput) {
-                        inp.value = appSettings.divisionLabels[key] || DEFAULT_DIVISION_LABELS[key];
-                    }
-                });
-            }
-
-            function handleDivisionLabelEdit(e) {
-                const key = e.target.dataset.divKey;
-                if (!key) return;
-                const newName = e.target.value.trim() || DEFAULT_DIVISION_LABELS[key];
-                appSettings.divisionLabels[key] = newName;
-                saveSettingsToStorage();
-                syncDivisionLabels(e.target);
-                renderSavedQuotesLedger();
-            }
-
-            function populateMaterials(preserveId) {
-                const selectEl = $('materialSelect');
-                if (!selectEl) return;
-
-                if (!Array.isArray(appSettings.filaments) || appSettings.filaments.length === 0) {
-                    appSettings.filaments = DEFAULT_FILAMENTS.map(f => ({ ...f }));
-                    saveSettingsToStorage();
-                }
-
-                const currentId = preserveId || selectEl.value;
-                selectEl.innerHTML = '';
-
-                appSettings.filaments.forEach(fil => {
-                    const option = document.createElement('option');
-                    option.value = fil.id;
-                    option.textContent = fil.name + ' (' + formatMoney(fil.pricePerKg) + '/kg)';
-                    selectEl.appendChild(option);
-                });
-
-                if (currentId && appSettings.filaments.some(f => f.id === currentId)) {
-                    selectEl.value = currentId;
-                } else if (appSettings.filaments.length > 0) {
-                    selectEl.value = appSettings.filaments[0].id;
-                }
-
-                updateCurrencyPrefixes();
-            }
-
-            function updatePercentageStatusUI() {
-                const pctE = Math.max(0, Number(appSettings.boxPercentages.energia) || 0);
-                const pctF = Math.max(0, Number(appSettings.boxPercentages.filamento) || 0);
-                const pctP = Math.max(0, Number(appSettings.boxPercentages.pension) || 0);
-                const pctX = Math.max(0, Number(appSettings.boxPercentages.extra) || 0);
-
-                const sum = Math.round((pctE + pctF + pctP + pctX) * 100) / 100;
-                const badge = $('pct-sum-badge');
-                const balanceBtn = $('auto-balance-extra-btn');
-                const statusBar = $('pct-status-bar');
-
-                if (!badge || !balanceBtn || !statusBar) return;
-
-                if (appSettings.splitMode === 'cost') {
-                    statusBar.classList.add('hidden');
-                    return;
-                }
-
-                statusBar.classList.remove('hidden');
-
-                if (Math.abs(sum - 100) < 0.01) {
-                    badge.textContent = 'Suma: 100% ✓';
-                    badge.className = 'font-bold text-emerald-400';
-                    balanceBtn.classList.add('hidden');
-                } else if (sum < 100) {
-                    const missing = Math.round((100 - sum) * 100) / 100;
-                    badge.textContent = 'Suma: ' + sum + '% (faltan ' + missing + '%)';
-                    badge.className = 'font-bold text-amber-300';
-                    balanceBtn.classList.remove('hidden');
-                } else {
-                    const excess = Math.round((sum - 100) * 100) / 100;
-                    badge.textContent = 'Suma: ' + sum + '% (sobran ' + excess + '%)';
-                    badge.className = 'font-bold text-rose-400';
-                    balanceBtn.classList.remove('hidden');
-                }
-            }
-
-            function syncPercentageInputsFromSettings() {
-                if ($('pct-input-energy')) $('pct-input-energy').value = appSettings.boxPercentages.energia;
-                if ($('pct-input-filament')) $('pct-input-filament').value = appSettings.boxPercentages.filamento;
-                if ($('pct-input-pension')) $('pct-input-pension').value = appSettings.boxPercentages.pension;
-                if ($('pct-input-extra')) $('pct-input-extra').value = appSettings.boxPercentages.extra;
-                updatePercentageStatusUI();
-            }
-
-            function updateSplitModeButtonsUI() {
-                const btnPct = $('mode-pct-btn');
-                const btnCost = $('mode-cost-btn');
-                if (!btnPct || !btnCost) return;
-
-                const activeClasses = 'touch-manipulation py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer bg-gradient-to-r from-amber-400 to-yellow-500 text-obsidian shadow-sm';
-                const inactiveClasses = 'touch-manipulation py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer text-amber-200/75 hover:text-goldLight';
-
-                if (appSettings.splitMode === 'percentage') {
-                    btnPct.className = activeClasses;
-                    btnCost.className = inactiveClasses;
-                } else {
-                    btnCost.className = activeClasses;
-                    btnPct.className = inactiveClasses;
-                }
-
-                updatePercentageStatusUI();
-            }
-
-            function updateLiveSplitVisuals(splitEnergyVal, splitFilamentVal, splitPensionVal, splitExtraVal) {
-                const sumSplits = splitEnergyVal + splitFilamentVal + splitPensionVal + splitExtraVal;
-                const barE = $('bar-energy');
-                const barF = $('bar-filament');
-                const barP = $('bar-pension');
-                const barX = $('bar-extra');
-
-                if (!barE || !barF || !barP || !barX) return;
-
-                if (sumSplits > 0) {
-                    const pctE = (splitEnergyVal / sumSplits) * 100;
-                    const pctF = (splitFilamentVal / sumSplits) * 100;
-                    const pctP = (splitPensionVal / sumSplits) * 100;
-                    const pctX = (splitExtraVal / sumSplits) * 100;
-
-                    barE.style.width = pctE.toFixed(2) + '%';
-                    barF.style.width = pctF.toFixed(2) + '%';
-                    barP.style.width = pctP.toFixed(2) + '%';
-                    barX.style.width = pctX.toFixed(2) + '%';
-
-                    if (appSettings.splitMode === 'cost' || liveSplitsOverridden) {
-                        const rE = Math.round(pctE);
-                        const rF = Math.round(pctF);
-                        const rP = Math.round(pctP);
-                        const rX = Math.max(0, 100 - (rE + rF + rP));
-                        if ($('pct-input-energy')) $('pct-input-energy').value = rE;
-                        if ($('pct-input-filament')) $('pct-input-filament').value = rF;
-                        if ($('pct-input-pension')) $('pct-input-pension').value = rP;
-                        if ($('pct-input-extra')) $('pct-input-extra').value = rX;
-                    }
-                } else {
-                    barE.style.width = '25%';
-                    barF.style.width = '25%';
-                    barP.style.width = '25%';
-                    barX.style.width = '25%';
-                }
-            }
-
-            function calculatePrice() {
-                const selectEl = $('materialSelect');
-                const selectedId = selectEl ? selectEl.value : '';
-                const filament = appSettings.filaments.find(f => f.id === selectedId) || appSettings.filaments[0] || DEFAULT_FILAMENTS[0];
-
-                const rateEl = $('selected-filament-rate');
-                if (rateEl) rateEl.textContent = formatMoney(filament.pricePerKg) + ' / kg';
-
-                const totalGrams = Math.max(0, parseFloat($('weight-grams')?.value) || 0);
-                const quantity = Math.max(1, parseInt($('quantity-input')?.value, 10) || 1);
-                const hours = Math.max(0, parseFloat($('time-hours')?.value) || 0);
-                const minutes = Math.max(0, parseFloat($('time-minutes')?.value) || 0);
-                const totalExtra = Math.max(0, parseFloat($('extra-cost')?.value) || 0);
-                const profitPct = Math.max(0, parseFloat($('profit-margin')?.value) || 0);
-
-                const totalHours = hours + (minutes / 60);
-                const gramsPerUnit = totalGrams / quantity;
-                const formattedGramsPerUnit = Number.isInteger(gramsPerUnit)
-                    ? gramsPerUnit.toString()
-                    : gramsPerUnit.toFixed(1).replace(/\.0$/, '');
-
-                const materialCost = (totalGrams / 1000) * filament.pricePerKg;
-                const kwhUsed = (appSettings.printerWatts / 1000) * totalHours;
-                const energyCost = kwhUsed * appSettings.kwhPrice;
-                const wearCost = (materialCost + energyCost) * (appSettings.wearPercent / 100);
+// ... existing code ... -->
                 const baseProductionCost = materialCost + energyCost + wearCost + totalExtra;
                 const profitAmount = baseProductionCost * (profitPct / 100);
                 const rawTotalBatchPrice = baseProductionCost + profitAmount;
-                const unitPrice = roundToHundred(rawTotalBatchPrice / quantity);
-                const totalBatchPrice = roundToHundred(unitPrice * quantity);
+                const autoUnitPrice = roundToHundred(rawTotalBatchPrice / quantity);
+                const autoTotalBatchPrice = roundToHundred(autoUnitPrice * quantity);
+
+                let unitPrice = autoUnitPrice;
+                let totalBatchPrice = autoTotalBatchPrice;
+
+                if (manualPriceMode === 'unit') {
+                    unitPrice = Math.max(0, Number(manualUnitPriceValue) || 0);
+                    totalBatchPrice = Math.round(unitPrice * quantity * 100) / 100;
+                } else if (manualPriceMode === 'total') {
+                    totalBatchPrice = Math.max(0, Number(manualTotalPriceValue) || 0);
+                    unitPrice = quantity > 0 ? Math.round((totalBatchPrice / quantity) * 100) / 100 : totalBatchPrice;
+                }
+
+                const manualBadge = $('manual-price-badge');
+                const resetManualWrap = $('reset-manual-price-wrap');
+                if (manualBadge && resetManualWrap) {
+                    if (manualPriceMode !== null) {
+                        manualBadge.classList.remove('hidden');
+                        resetManualWrap.classList.remove('hidden');
+                    } else {
+                        manualBadge.classList.add('hidden');
+                        resetManualWrap.classList.add('hidden');
+                    }
+                }
 
                 if ($('grams-per-unit-badge')) $('grams-per-unit-badge').textContent = formattedGramsPerUnit + ' g c/u';
                 if ($('breakdown-grams-per-unit')) $('breakdown-grams-per-unit').textContent = formattedGramsPerUnit + 'g';
                 if ($('batch-pieces-badge')) $('batch-pieces-badge').textContent = quantity + (quantity === 1 ? ' pieza' : ' piezas');
-                if ($('unit-price-display')) $('unit-price-display').textContent = formatMoney(unitPrice);
-                if ($('final-price-display')) $('final-price-display').textContent = formatMoney(totalBatchPrice);
+
+                const unitPriceInp = $('unit-price-input');
+                const batchTotalInp = $('batch-total-input');
+                if (unitPriceInp && document.activeElement !== unitPriceInp) {
+                    unitPriceInp.value = Math.round(unitPrice);
+                }
+                if (batchTotalInp && document.activeElement !== batchTotalInp) {
+                    batchTotalInp.value = Math.round(totalBatchPrice);
+                }
+
                 if ($('batch-total-label')) {
                     $('batch-total-label').textContent = quantity === 1
                         ? 'Total del lote (1 pieza):'
@@ -1353,664 +1200,23 @@
                 if ($('breakdown-material')) $('breakdown-material').textContent = formatMoney(materialCost);
                 if ($('breakdown-energy')) $('breakdown-energy').textContent = formatMoney(energyCost);
                 if ($('breakdown-wear')) $('breakdown-wear').textContent = formatMoney(wearCost);
-
-                const bExtraRow = $('breakdown-extra-row');
-                const bExtra = $('breakdown-extra');
-                if (bExtraRow && bExtra) {
-                    if (totalExtra > 0) {
-                        bExtraRow.classList.remove('hidden');
-                        bExtra.textContent = formatMoney(totalExtra);
-                    } else {
-                        bExtraRow.classList.add('hidden');
-                    }
-                }
-
-                if ($('breakdown-base-cost')) $('breakdown-base-cost').textContent = formatMoney(baseProductionCost);
-                if ($('breakdown-profit')) $('breakdown-profit').textContent = '+' + formatMoney(profitAmount);
-
-                const sEnergyInp = $('split-energy-input');
-                const sFilamentInp = $('split-filament-input');
-                const sPensionInp = $('split-pension-input');
-                const sExtraInp = $('split-extra-input');
-
-                let splitEnergyVal = 0;
-                let splitFilamentVal = 0;
-                let splitPensionVal = 0;
-                let splitExtraVal = 0;
-
-                if (!liveSplitsOverridden) {
-                    if (appSettings.splitMode === 'percentage') {
-                        const pE = Math.max(0, Number(appSettings.boxPercentages.energia) || 0);
-                        const pF = Math.max(0, Number(appSettings.boxPercentages.filamento) || 0);
-                        const pP = Math.max(0, Number(appSettings.boxPercentages.pension) || 0);
-                        const pX = Math.max(0, Number(appSettings.boxPercentages.extra) || 0);
-
-                        splitEnergyVal = totalBatchPrice * (pE / 100);
-                        splitFilamentVal = totalBatchPrice * (pF / 100);
-                        splitPensionVal = totalBatchPrice * (pP / 100);
-                        splitExtraVal = totalBatchPrice * (pX / 100);
-
-                        syncPercentageInputsFromSettings();
+// ... existing code ... -->
                     } else {
                         splitEnergyVal = energyCost;
                         splitFilamentVal = materialCost;
                         splitPensionVal = wearCost;
-                        splitExtraVal = profitAmount + totalExtra;
+                        splitExtraVal = Math.max(0, totalBatchPrice - (energyCost + materialCost + wearCost));
                     }
 
                     if (sEnergyInp) sEnergyInp.value = Math.round(splitEnergyVal);
-                    if (sFilamentInp) sFilamentInp.value = Math.round(splitFilamentVal);
-                    if (sPensionInp) sPensionInp.value = Math.round(splitPensionVal);
-                    if (sExtraInp) sExtraInp.value = Math.round(splitExtraVal);
-                } else {
-                    splitEnergyVal = Math.max(0, parseFloat(sEnergyInp?.value) || 0);
-                    splitFilamentVal = Math.max(0, parseFloat(sFilamentInp?.value) || 0);
-                    splitPensionVal = Math.max(0, parseFloat(sPensionInp?.value) || 0);
-                    splitExtraVal = Math.max(0, parseFloat(sExtraInp?.value) || 0);
-                }
-
-                updateLiveSplitVisuals(splitEnergyVal, splitFilamentVal, splitPensionVal, splitExtraVal);
-
-                const summaryEl = $('total-weight-time-summary');
-                if (summaryEl) {
-                    const dispTotalGrams = Math.round(totalGrams * 10) / 10;
-                    const totalMinutesAll = Math.round(totalHours * 60);
-                    const dispH = Math.floor(totalMinutesAll / 60);
-                    const dispM = totalMinutesAll % 60;
-                    summaryEl.textContent = dispTotalGrams + 'g totales (' + formattedGramsPerUnit + 'g c/u) · ' + dispH + 'h ' + dispM + 'm';
-                }
-
-                currentCalculatedState = {
-                    projectName: ($('project-name')?.value || '').trim(),
-                    filamentName: filament.name,
-                    quantity: quantity,
-                    unitPrice: unitPrice,
-                    totalPrice: totalBatchPrice
-                };
-            }
-
-            function handleLiveSplitManualChange() {
-                liveSplitsOverridden = true;
-                const eVal = Math.max(0, parseFloat($('split-energy-input')?.value) || 0);
-                const fVal = Math.max(0, parseFloat($('split-filament-input')?.value) || 0);
-                const pVal = Math.max(0, parseFloat($('split-pension-input')?.value) || 0);
-                const xVal = Math.max(0, parseFloat($('split-extra-input')?.value) || 0);
-                updateLiveSplitVisuals(eVal, fVal, pVal, xVal);
-            }
-
-            function handleBoxPercentageChange() {
-                appSettings.splitMode = 'percentage';
-                appSettings.boxPercentages.energia = Math.max(0, parseFloat($('pct-input-energy')?.value) || 0);
-                appSettings.boxPercentages.filamento = Math.max(0, parseFloat($('pct-input-filament')?.value) || 0);
-                appSettings.boxPercentages.pension = Math.max(0, parseFloat($('pct-input-pension')?.value) || 0);
-                appSettings.boxPercentages.extra = Math.max(0, parseFloat($('pct-input-extra')?.value) || 0);
-
-                liveSplitsOverridden = false;
-                saveSettingsToStorage();
-                updateSplitModeButtonsUI();
-                calculatePrice();
-            }
-
-            function handleAutoBalanceExtraPercentage() {
-                const pE = Math.max(0, Number(appSettings.boxPercentages.energia) || 0);
-                const pF = Math.max(0, Number(appSettings.boxPercentages.filamento) || 0);
-                const pP = Math.max(0, Number(appSettings.boxPercentages.pension) || 0);
-                const remaining = Math.max(0, Math.round((100 - (pE + pF + pP)) * 100) / 100);
-
-                appSettings.splitMode = 'percentage';
-                appSettings.boxPercentages.extra = remaining;
-                liveSplitsOverridden = false;
-
-                saveSettingsToStorage();
-                syncPercentageInputsFromSettings();
-                updateSplitModeButtonsUI();
-                calculatePrice();
-                showToast('Extra ajustado al ' + remaining + '% (Total 100%)', '⚖️');
-            }
-
-            function buildClientQuoteMessage(data) {
-                const unitPriceARS = formatMoney(data.unitPrice, true);
-                const totalPriceARS = formatMoney(data.totalPrice, true);
-                const lines = [];
-
-                lines.push('✨ *PRESUPUESTO DE IMPRESIÓN 3D* ✨');
-                lines.push('━━━━━━━━━━━━━━━━━━━━');
-
-                if (data.project) {
-                    lines.push('📌 *Proyecto:* ' + data.project);
-                }
-
-                lines.push('🎨 *Material y acabado:* ' + data.filamentName);
-                lines.push('📦 *Cantidad:* ' + data.quantity + (data.quantity === 1 ? ' unidad' : ' unidades'));
-                lines.push('━━━━━━━━━━━━━━━━━━━━');
-
-                if (data.quantity > 1) {
-                    lines.push('💎 *Valor por unidad:* ' + unitPriceARS);
-                    lines.push('💰 *TOTAL FINAL (' + data.quantity + ' unidades): ' + totalPriceARS + '*');
-                } else {
-                    lines.push('💎 *Valor por unidad:* ' + unitPriceARS);
-                    lines.push('💰 *TOTAL FINAL: ' + totalPriceARS + '*');
-                }
-
-                lines.push('');
-                lines.push('✨ _Fabricación a medida con excelente calidad de terminación, gran durabilidad y control detallado en cada pieza._');
-                lines.push('💬 *¡Confirmame si querés avanzar así coordinamos colores disponibles y entrega!*');
-
-                return lines.join('\n');
-            }
-
-            function copyTextFallback(text, successMsg) {
-                const textArea = document.createElement('textarea');
-                textArea.value = text;
-                textArea.setAttribute('readonly', '');
-                textArea.style.position = 'fixed';
-                textArea.style.top = '0';
-                textArea.style.left = '-9999px';
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                textArea.setSelectionRange(0, text.length);
-
-                try {
-                    document.execCommand('copy');
-                    showToast(successMsg || 'Presupuesto listo para el cliente copiado', '✨');
-                } catch (err) {
-                    showToast('No se pudo copiar el texto', '⚠️');
-                }
-                document.body.removeChild(textArea);
-            }
-
-            function copyQuoteToClipboard() {
-                if (!currentCalculatedState) calculatePrice();
-                const quoteText = buildClientQuoteMessage({
-                    project: currentCalculatedState.projectName,
-                    filamentName: currentCalculatedState.filamentName,
-                    quantity: currentCalculatedState.quantity,
-                    unitPrice: currentCalculatedState.unitPrice,
-                    totalPrice: currentCalculatedState.totalPrice
-                });
-                copyTextFallback(quoteText, 'Presupuesto listo para el cliente copiado');
-            }
-
-            /* =================================================================
-               GUARDADO DE PRESUPUESTOS Y CONTROL DE CAJA
-               ================================================================= */
-
-            function handleSaveQuote() {
-                if (!currentCalculatedState) calculatePrice();
-
-                const eVal = Math.max(0, Math.round(parseFloat($('split-energy-input')?.value) || 0));
-                const fVal = Math.max(0, Math.round(parseFloat($('split-filament-input')?.value) || 0));
-                const pVal = Math.max(0, Math.round(parseFloat($('split-pension-input')?.value) || 0));
-                const xVal = Math.max(0, Math.round(parseFloat($('split-extra-input')?.value) || 0));
-
-                const sumDivisions = eVal + fVal + pVal + xVal;
-                const finalTotal = liveSplitsOverridden ? sumDivisions : currentCalculatedState.totalPrice;
-                const finalUnit = Math.round(finalTotal / Math.max(1, currentCalculatedState.quantity));
-
-                const nextNumber = savedQuotes.length + 1;
-                const defaultTitle = currentCalculatedState.projectName || ('Presupuesto #' + nextNumber + ' - ' + currentCalculatedState.filamentName);
-
-                const now = new Date();
-                const dateStr = now.toLocaleDateString('es-AR', {
-                    day: '2-digit',
-                    month: '2-digit',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
-
-                const newQuote = {
-                    id: 'quote_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    name: defaultTitle,
-                    date: dateStr,
-                    filamentName: currentCalculatedState.filamentName,
-                    quantity: currentCalculatedState.quantity,
-                    unitPrice: finalUnit,
-                    totalPrice: finalTotal,
-                    divisions: {
-                        energia: eVal,
-                        filamento: fVal,
-                        pension: pVal,
-                        extra: xVal
-                    }
-                };
-
-                savedQuotes.unshift(newQuote);
-                persistSavedQuotes();
-                renderSavedQuotesLedger();
-                showToast('Presupuesto guardado en caja', '🏛️');
-            }
-
-            function renderSavedQuotesLedger() {
-                const totals = { energia: 0, filamento: 0, pension: 0, extra: 0 };
-
-                savedQuotes.forEach(q => {
-                    totals.energia += Math.max(0, Number(q.divisions && q.divisions.energia) || 0);
-                    totals.filamento += Math.max(0, Number(q.divisions && q.divisions.filamento) || 0);
-                    totals.pension += Math.max(0, Number(q.divisions && q.divisions.pension) || 0);
-                    totals.extra += Math.max(0, Number(q.divisions && q.divisions.extra) || 0);
-                });
-
-                const grandTotal = totals.energia + totals.filamento + totals.pension + totals.extra;
-
-                if ($('vault-total-energia')) $('vault-total-energia').textContent = formatMoney(totals.energia);
-                if ($('vault-total-filamento')) $('vault-total-filamento').textContent = formatMoney(totals.filamento);
-                if ($('vault-total-pension')) $('vault-total-pension').textContent = formatMoney(totals.pension);
-                if ($('vault-total-extra')) $('vault-total-extra').textContent = formatMoney(totals.extra);
-                if ($('grand-vault-total')) $('grand-vault-total').textContent = 'Caja Total: ' + formatMoney(grandTotal);
-                if ($('saved-quotes-count')) {
-                    $('saved-quotes-count').textContent = savedQuotes.length + (savedQuotes.length === 1 ? ' guardado' : ' guardados');
-                }
-
-                const listContainer = $('saved-quotes-list');
-                if (!listContainer) return;
-                listContainer.innerHTML = '';
-
-                if (savedQuotes.length === 0) {
-                    listContainer.innerHTML =
-                        '<div class="p-8 rounded-2xl bg-black/40 border border-dashed border-goldMetallic/30 text-center">' +
-                        '<p class="text-sm text-amber-200/75 font-medium">Aún no hay presupuestos guardados</p>' +
-                        '<p class="text-xs text-amber-200/50 mt-1">Cotiza una pieza arriba y presiona <strong class="text-goldLight">"Guardar Presupuesto"</strong> para llevar tu control de caja.</p>' +
-                        '</div>';
-                    return;
-                }
-
-                const labels = appSettings.divisionLabels;
-
-                savedQuotes.forEach(quote => {
-                    const card = document.createElement('div');
-                    card.className = 'p-4 sm:p-5 rounded-2xl bg-black/55 border border-goldMetallic/30 hover:border-goldMetallic/60 transition-all space-y-4';
-
-                    const safeName = String(quote.name || '').replace(/"/g, '&quot;');
-                    const unitVal = Math.round(quote.totalPrice / Math.max(1, quote.quantity));
-
-                    card.innerHTML =
-                        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-goldMetallic/15 pb-3.5">' +
-                            '<div class="flex-1 min-w-0">' +
-                                '<label class="block text-[10px] uppercase tracking-wider text-amber-300/60 mb-1">Nombre del Presupuesto (Editable)</label>' +
-                                '<input type="text" value="' + safeName + '" class="saved-quote-name-input w-full px-3 py-2 rounded-xl input-gold text-sm sm:text-base font-bold">' +
-                                '<div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-amber-200/65">' +
-                                    '<span>📅 ' + quote.date + '</span>' +
-                                    '<span>·</span>' +
-                                    '<span>🎨 ' + quote.filamentName + '</span>' +
-                                    '<span>·</span>' +
-                                    '<span>📦 ' + quote.quantity + (quote.quantity === 1 ? ' pieza' : ' piezas') + '</span>' +
-                                '</div>' +
-                            '</div>' +
-                            '<div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">' +
-                                '<div class="w-36 sm:w-40">' +
-                                    '<label class="block text-[10px] uppercase tracking-wider text-goldPrimary mb-1 sm:text-right">Monto Total (Editable)</label>' +
-                                    '<div class="relative">' +
-                                        '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-goldPrimary">' + appSettings.currency + '</span>' +
-                                        '<input type="number" min="0" step="any" value="' + quote.totalPrice + '" class="saved-quote-total-input w-full pl-7 pr-2.5 py-2 rounded-xl input-gold text-sm sm:text-base font-extrabold text-right">' +
-                                    '</div>' +
-                                '</div>' +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">' +
-                            '<div class="p-2.5 rounded-xl bg-stoneDark/90 border border-amber-300/20">' +
-                                '<label class="block text-[11px] font-semibold text-amber-200 mb-1 truncate">⚡ ' + labels.energia + '</label>' +
-                                '<div class="relative">' +
-                                    '<span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-goldPrimary">' + appSettings.currency + '</span>' +
-                                    '<input type="number" min="0" step="any" data-div="energia" value="' + quote.divisions.energia + '" class="saved-quote-div-input w-full pl-6 pr-2 py-1.5 rounded-lg input-gold text-sm font-bold">' +
-                                '</div>' +
-                            '</div>' +
-                            '<div class="p-2.5 rounded-xl bg-stoneDark/90 border border-yellow-500/20">' +
-                                '<label class="block text-[11px] font-semibold text-amber-200 mb-1 truncate">🧵 ' + labels.filamento + '</label>' +
-                                '<div class="relative">' +
-                                    '<span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-goldPrimary">' + appSettings.currency + '</span>' +
-                                    '<input type="number" min="0" step="any" data-div="filamento" value="' + quote.divisions.filamento + '" class="saved-quote-div-input w-full pl-6 pr-2 py-1.5 rounded-lg input-gold text-sm font-bold">' +
-                                '</div>' +
-                            '</div>' +
-                            '<div class="p-2.5 rounded-xl bg-stoneDark/90 border border-amber-600/25">' +
-                                '<label class="block text-[11px] font-semibold text-amber-200 mb-1 truncate">🛡️ ' + labels.pension + '</label>' +
-                                '<div class="relative">' +
-                                    '<span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-goldPrimary">' + appSettings.currency + '</span>' +
-                                    '<input type="number" min="0" step="any" data-div="pension" value="' + quote.divisions.pension + '" class="saved-quote-div-input w-full pl-6 pr-2 py-1.5 rounded-lg input-gold text-sm font-bold">' +
-                                '</div>' +
-                            '</div>' +
-                            '<div class="p-2.5 rounded-xl bg-stoneDark/90 border border-goldPrimary/35">' +
-                                '<label class="block text-[11px] font-semibold text-goldLight mb-1 truncate">👑 ' + labels.extra + '</label>' +
-                                '<div class="relative">' +
-                                    '<span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-goldPrimary">' + appSettings.currency + '</span>' +
-                                    '<input type="number" min="0" step="any" data-div="extra" value="' + quote.divisions.extra + '" class="saved-quote-div-input w-full pl-6 pr-2 py-1.5 rounded-lg input-gold text-sm font-bold">' +
-                                '</div>' +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
-                            '<span class="text-xs text-amber-200/70">Unitario: <strong class="text-goldLight">' + formatMoney(unitVal) + '</strong></span>' +
-                            '<div class="flex items-center gap-2">' +
-                                '<button type="button" class="copy-saved-quote-btn touch-manipulation px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-goldMetallic/40 text-xs font-semibold text-goldLight transition-colors cursor-pointer">📋 Copiar para Cliente</button>' +
-                                '<button type="button" class="delete-saved-quote-btn touch-manipulation px-3 py-2 rounded-xl bg-red-950/40 hover:bg-red-900/50 border border-red-500/30 text-xs font-semibold text-red-300 transition-colors cursor-pointer">🗑️ Eliminar</button>' +
-                            '</div>' +
-                        '</div>';
-
-                    card.querySelector('.saved-quote-name-input').addEventListener('change', e => {
-                        quote.name = e.target.value.trim() || 'Presupuesto sin nombre';
-                        e.target.value = quote.name;
-                        persistSavedQuotes();
-                        showToast('Nombre actualizado', '✏️');
-                    });
-
-                    card.querySelector('.saved-quote-total-input').addEventListener('change', e => {
-                        const newTotal = Math.max(0, Math.round(parseFloat(e.target.value) || 0));
-                        const oldSum = quote.divisions.energia + quote.divisions.filamento + quote.divisions.pension + quote.divisions.extra;
-                        if (oldSum > 0) {
-                            const ratio = newTotal / oldSum;
-                            quote.divisions.energia = Math.round(quote.divisions.energia * ratio);
-                            quote.divisions.filamento = Math.round(quote.divisions.filamento * ratio);
-                            quote.divisions.pension = Math.round(quote.divisions.pension * ratio);
-                            quote.divisions.extra = Math.max(0, newTotal - (quote.divisions.energia + quote.divisions.filamento + quote.divisions.pension));
-                        } else {
-                            quote.divisions.extra = newTotal;
-                        }
-                        quote.totalPrice = newTotal;
-                        quote.unitPrice = Math.round(newTotal / Math.max(1, quote.quantity));
-                        persistSavedQuotes();
-                        renderSavedQuotesLedger();
-                        showToast('Monto total actualizado', '💰');
-                    });
-
-                    card.querySelectorAll('.saved-quote-div-input').forEach(divInput => {
-                        divInput.addEventListener('change', e => {
-                            const divKey = e.target.dataset.div;
-                            const newVal = Math.max(0, Math.round(parseFloat(e.target.value) || 0));
-                            quote.divisions[divKey] = newVal;
-                            quote.totalPrice = quote.divisions.energia + quote.divisions.filamento + quote.divisions.pension + quote.divisions.extra;
-                            quote.unitPrice = Math.round(quote.totalPrice / Math.max(1, quote.quantity));
-                            persistSavedQuotes();
-                            renderSavedQuotesLedger();
-                            showToast('División actualizada', '✅');
-                        });
-                    });
-
-                    card.querySelector('.copy-saved-quote-btn').addEventListener('click', () => {
-                        const msg = buildClientQuoteMessage({
-                            project: quote.name,
-                            filamentName: quote.filamentName,
-                            quantity: quote.quantity,
-                            unitPrice: Math.round(quote.totalPrice / Math.max(1, quote.quantity)),
-                            totalPrice: quote.totalPrice
-                        });
-                        copyTextFallback(msg, 'Presupuesto copiado para el cliente');
-                    });
-
-                    card.querySelector('.delete-saved-quote-btn').addEventListener('click', () => {
-                        savedQuotes = savedQuotes.filter(item => item.id !== quote.id);
-                        persistSavedQuotes();
-                        renderSavedQuotesLedger();
-                        showToast('Presupuesto eliminado', '🗑️');
-                    });
-
-                    listContainer.appendChild(card);
-                });
-            }
-
-            /* =================================================================
-               MODAL DE RETIRO / EDICIÓN DE SALDO ACUMULADO POR FONDO
-               ================================================================= */
-
-            function openWithdrawModal(divKey) {
-                if (savedQuotes.length === 0) {
-                    showToast('Guarda al menos un presupuesto primero', '⚠️');
-                    return;
-                }
-                activeWithdrawKey = divKey;
-                const labelName = appSettings.divisionLabels[divKey] || DEFAULT_DIVISION_LABELS[divKey];
-                const currentTotal = savedQuotes.reduce((acc, q) => acc + (Math.max(0, Number(q.divisions && q.divisions[divKey]) || 0)), 0);
-
-                if ($('withdraw-modal-title')) $('withdraw-modal-title').textContent = 'Fondo: ' + labelName;
-                if ($('withdraw-current-balance')) $('withdraw-current-balance').textContent = formatMoney(currentTotal);
-                if ($('withdraw-amount-input')) $('withdraw-amount-input').value = '';
-                if ($('set-exact-balance-input')) $('set-exact-balance-input').value = currentTotal;
-
-                const modal = $('withdraw-modal');
-                if (modal) modal.classList.add('is-open');
-            }
-
-            function closeWithdrawModal() {
-                activeWithdrawKey = null;
-                const modal = $('withdraw-modal');
-                if (modal) modal.classList.remove('is-open');
-            }
-
-            function deductFromVaultCategory(divKey, amountToDeduct) {
-                let remaining = Math.max(0, Math.round(amountToDeduct));
-                if (remaining <= 0) return;
-
-                for (let i = 0; i < savedQuotes.length && remaining > 0; i++) {
-                    const q = savedQuotes[i];
-                    const available = Math.max(0, Number(q.divisions && q.divisions[divKey]) || 0);
-                    if (available > 0) {
-                        const take = Math.min(available, remaining);
-                        q.divisions[divKey] = available - take;
-                        remaining -= take;
-                        q.totalPrice = q.divisions.energia + q.divisions.filamento + q.divisions.pension + q.divisions.extra;
-                        q.unitPrice = Math.round(q.totalPrice / Math.max(1, q.quantity));
-                    }
-                }
-
-                persistSavedQuotes();
-                renderSavedQuotesLedger();
-            }
-
-            function handleConfirmWithdraw() {
-                if (!activeWithdrawKey) return;
-                const amount = Math.max(0, Math.round(parseFloat($('withdraw-amount-input')?.value) || 0));
-                if (amount <= 0) {
-                    showToast('Ingresa un monto válido a retirar', '⚠️');
-                    return;
-                }
-                deductFromVaultCategory(activeWithdrawKey, amount);
-                const labelName = appSettings.divisionLabels[activeWithdrawKey] || activeWithdrawKey;
-                closeWithdrawModal();
-                showToast('Retirados ' + formatMoney(amount) + ' de ' + labelName, '💸');
-            }
-
-            function handleApplyExactBalance() {
-                if (!activeWithdrawKey) return;
-                const targetTotal = Math.max(0, Math.round(parseFloat($('set-exact-balance-input')?.value) || 0));
-                const currentTotal = savedQuotes.reduce((acc, q) => acc + (Math.max(0, Number(q.divisions && q.divisions[activeWithdrawKey]) || 0)), 0);
-
-                if (targetTotal < currentTotal) {
-                    deductFromVaultCategory(activeWithdrawKey, currentTotal - targetTotal);
-                } else if (targetTotal > currentTotal && savedQuotes.length > 0) {
-                    const diff = targetTotal - currentTotal;
-                    savedQuotes[0].divisions[activeWithdrawKey] += diff;
-                    savedQuotes[0].totalPrice = savedQuotes[0].divisions.energia + savedQuotes[0].divisions.filamento + savedQuotes[0].divisions.pension + savedQuotes[0].divisions.extra;
-                    savedQuotes[0].unitPrice = Math.round(savedQuotes[0].totalPrice / Math.max(1, savedQuotes[0].quantity));
-                    persistSavedQuotes();
-                    renderSavedQuotesLedger();
-                }
-
-                const labelName = appSettings.divisionLabels[activeWithdrawKey] || activeWithdrawKey;
-                closeWithdrawModal();
-                showToast('Saldo de ' + labelName + ' actualizado a ' + formatMoney(targetTotal), '✅');
-            }
-
-            /* =================================================================
-               MODAL DE AJUSTES (LA TUERCA ⚙️)
-               ================================================================= */
-
-            function getFilamentsFromEditorDOM() {
-                const rows = document.querySelectorAll('.filament-editor-row');
-                const list = [];
-                rows.forEach((row, idx) => {
-                    const id = row.dataset.id || ('mat_' + Date.now() + '_' + idx);
-                    const nameInput = row.querySelector('.fil-name-input');
-                    const priceInput = row.querySelector('.fil-price-input');
-                    const name = (nameInput ? nameInput.value : '').trim() || ('Material ' + (idx + 1));
-                    const pricePerKg = Math.max(0, parseFloat(priceInput ? priceInput.value : 0) || 0);
-                    list.push({ id, name, pricePerKg });
-                });
-                return list;
-            }
-
-            function renderFilamentsEditor(filamentsList) {
-                const container = $('filaments-list-editor');
-                if (!container) return;
-                container.innerHTML = '';
-
-                filamentsList.forEach((fil, index) => {
-                    const row = document.createElement('div');
-                    row.className = 'flex flex-wrap sm:flex-nowrap items-center gap-2.5 p-2.5 rounded-2xl bg-black/40 border border-goldMetallic/20 filament-editor-row';
-                    row.dataset.id = fil.id;
-
-                    const safeName = String(fil.name || '').replace(/"/g, '&quot;');
-                    const disableDel = filamentsList.length <= 1 ? 'opacity-30 pointer-events-none' : '';
-
-                    row.innerHTML =
-                        '<input type="text" value="' + safeName + '" placeholder="Nombre (ej. PLA+)" class="fil-name-input w-full sm:flex-1 min-w-[140px] px-3.5 py-2.5 rounded-xl input-gold text-sm sm:text-base font-medium">' +
-                        '<div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">' +
-                            '<div class="relative flex-1 sm:w-44 min-w-[130px]">' +
-                                '<span class="currency-prefix pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs sm:text-sm font-semibold text-goldPrimary">' + appSettings.currency + '</span>' +
-                                '<input type="number" min="0" step="any" value="' + fil.pricePerKg + '" placeholder="Precio/kg" class="fil-price-input w-full min-w-[115px] pl-7 pr-10 py-2.5 rounded-xl input-gold text-sm sm:text-base font-bold tracking-wide">' +
-                                '<span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-amber-300/75">/kg</span>' +
-                            '</div>' +
-                            '<button type="button" title="Eliminar material" class="delete-fil-btn touch-manipulation shrink-0 p-2.5 rounded-xl text-stone-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer ' + disableDel + '">' +
-                                '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-                                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>' +
-                                '</svg>' +
-                            '</button>' +
-                        '</div>';
-
-                    row.querySelector('.delete-fil-btn').addEventListener('click', () => {
-                        const currentRows = getFilamentsFromEditorDOM();
-                        if (currentRows.length > 1) {
-                            currentRows.splice(index, 1);
-                            renderFilamentsEditor(currentRows);
-                        }
-                    });
-
-                    container.appendChild(row);
-                });
-            }
-
-            function openSettingsModal(e) {
-                if (e && typeof e.preventDefault === 'function') {
-                    e.preventDefault();
-                }
-
-                try {
-                    if (!appSettings || !Array.isArray(appSettings.filaments) || appSettings.filaments.length === 0) {
-                        appSettings = cloneDefaultSettings();
-                        saveSettingsToStorage();
-                    }
-
-                    if ($('cfg-kwh-price')) $('cfg-kwh-price').value = appSettings.kwhPrice;
-                    if ($('cfg-printer-watts')) $('cfg-printer-watts').value = appSettings.printerWatts;
-                    if ($('cfg-wear-percent')) $('cfg-wear-percent').value = appSettings.wearPercent;
-                    if ($('cfg-default-profit')) $('cfg-default-profit').value = appSettings.defaultProfit;
-                    if ($('cfg-currency')) $('cfg-currency').value = appSettings.currency;
-
-                    renderFilamentsEditor(appSettings.filaments);
-                } catch (err) {
-                    appSettings = cloneDefaultSettings();
-                    saveSettingsToStorage();
-                    renderFilamentsEditor(appSettings.filaments);
-                }
-
-                const modal = $('settingsModal');
-                if (modal) {
-                    modal.classList.add('is-open');
-                }
-            }
-
-            function closeSettingsModal() {
-                const modal = $('settingsModal');
-                if (modal) {
-                    modal.classList.remove('is-open');
-                }
-            }
-
-            window.openSettingsModal = openSettingsModal;
-            window.closeSettingsModal = closeSettingsModal;
-
-            function handleAddFilament() {
-                const current = getFilamentsFromEditorDOM();
-                current.push({
-                    id: 'mat_' + Date.now(),
-                    name: 'Nuevo Filamento',
-                    pricePerKg: 25000
-                });
-                renderFilamentsEditor(current);
-                const container = $('filaments-list-editor');
-                if (container && container.lastElementChild) {
-                    container.lastElementChild.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
-
-            function handleSaveSettings() {
-                const updatedFilaments = getFilamentsFromEditorDOM();
-                if (updatedFilaments.length === 0) {
-                    showToast('Debe haber al menos un filamento', '⚠️');
-                    return;
-                }
-
-                appSettings.filaments = updatedFilaments;
-                appSettings.kwhPrice = Math.max(0, parseFloat($('cfg-kwh-price')?.value) || 0);
-                appSettings.printerWatts = Math.max(0, parseFloat($('cfg-printer-watts')?.value) || 0);
-                appSettings.wearPercent = Math.max(0, parseFloat($('cfg-wear-percent')?.value) || 0);
-                appSettings.defaultProfit = Math.max(0, parseFloat($('cfg-default-profit')?.value) || 0);
-                appSettings.currency = ($('cfg-currency')?.value || '').trim() || '$';
-
-                if ($('profit-margin')) $('profit-margin').value = appSettings.defaultProfit;
-                if ($('profit-margin-number')) $('profit-margin-number').value = appSettings.defaultProfit;
-
-                saveSettingsToStorage();
-                populateMaterials();
-                calculatePrice();
-                renderSavedQuotesLedger();
-                closeSettingsModal();
-                showToast('Ajustes guardados correctamente', '⚙️');
-            }
-
-            function handleRestoreDefaults() {
-                appSettings = cloneDefaultSettings();
-                saveSettingsToStorage();
-                syncDivisionLabels();
-                syncPercentageInputsFromSettings();
-                updateSplitModeButtonsUI();
-                if ($('profit-margin')) $('profit-margin').value = appSettings.defaultProfit;
-                if ($('profit-margin-number')) $('profit-margin-number').value = appSettings.defaultProfit;
-                openSettingsModal();
-                populateMaterials();
-                calculatePrice();
-                renderSavedQuotesLedger();
-                showToast('Valores iniciales restaurados', '🔄');
-            }
-
-            function initApp() {
-                if (isInitialized) return;
-                isInitialized = true;
-
-                try {
-                    if ($('profit-margin')) $('profit-margin').value = appSettings.defaultProfit;
-                    if ($('profit-margin-number')) $('profit-margin-number').value = appSettings.defaultProfit;
-                    syncDivisionLabels();
-                    syncPercentageInputsFromSettings();
-                    updateSplitModeButtonsUI();
-                    populateMaterials();
-                    calculatePrice();
-                    renderSavedQuotesLedger();
-                } catch (err) {
-                    appSettings = cloneDefaultSettings();
-                    saveSettingsToStorage();
-                    syncDivisionLabels();
-                    syncPercentageInputsFromSettings();
-                    updateSplitModeButtonsUI();
-                    populateMaterials();
-                    calculatePrice();
-                    renderSavedQuotesLedger();
-                }
-
+// ... existing code ... -->
                 // Sincronización bidireccional del slider y campo numérico de Margen de Ganancia (%)
                 const profitSlider = $('profit-margin');
                 const profitNum = $('profit-margin-number');
 
                 profitSlider?.addEventListener('input', () => {
                     if (profitNum) profitNum.value = profitSlider.value;
+                    manualPriceMode = null;
                     liveSplitsOverridden = false;
                     calculatePrice();
                 });
@@ -2018,6 +1224,7 @@
                 profitNum?.addEventListener('input', () => {
                     const val = Math.max(0, parseFloat(profitNum.value) || 0);
                     if (profitSlider) profitSlider.value = Math.min(400, val);
+                    manualPriceMode = null;
                     liveSplitsOverridden = false;
                     calculatePrice();
                 });
@@ -2026,25 +1233,38 @@
                     const val = Math.max(0, parseFloat(profitNum.value) || 0);
                     profitNum.value = val;
                     if (profitSlider) profitSlider.value = Math.min(400, val);
+                    manualPriceMode = null;
                     liveSplitsOverridden = false;
                     calculatePrice();
                 });
 
-                // Desglose interno plegable
-                const toggleBreakdownBtn = $('toggle-breakdown-btn');
-                const breakdownContent = $('breakdown-content');
-                const breakdownChevron = $('breakdown-chevron');
+                // Edición manual directa del Precio por Unidad y del Total del lote
+                const unitPriceInp = $('unit-price-input');
+                const batchTotalInp = $('batch-total-input');
 
-                toggleBreakdownBtn?.addEventListener('click', () => {
-                    if (!breakdownContent) return;
-                    const isHidden = breakdownContent.classList.contains('hidden');
-                    breakdownContent.classList.toggle('hidden');
-                    toggleBreakdownBtn.setAttribute('aria-expanded', String(isHidden));
-                    if (breakdownChevron) {
-                        breakdownChevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
-                    }
+                unitPriceInp?.addEventListener('input', () => {
+                    manualPriceMode = 'unit';
+                    manualUnitPriceValue = Math.max(0, parseFloat(unitPriceInp.value) || 0);
+                    liveSplitsOverridden = false;
+                    calculatePrice();
                 });
 
+                batchTotalInp?.addEventListener('input', () => {
+                    manualPriceMode = 'total';
+                    manualTotalPriceValue = Math.max(0, parseFloat(batchTotalInp.value) || 0);
+                    liveSplitsOverridden = false;
+                    calculatePrice();
+                });
+
+                $('reset-manual-price-btn')?.addEventListener('click', () => {
+                    manualPriceMode = null;
+                    liveSplitsOverridden = false;
+                    calculatePrice();
+                    showToast('Precio automático restaurado', '🔄');
+                });
+
+                // Desglose interno plegable
+// ... existing code ... -->
                 const liveIds = [
                     'materialSelect',
                     'weight-grams',
@@ -2057,81 +1277,19 @@
                 liveIds.forEach(id => {
                     const el = $(id);
                     if (!el) return;
-                    el.addEventListener('input', () => {
+                    const handler = () => {
+                        if (id !== 'quantity-input') {
+                            manualPriceMode = null;
+                        }
                         liveSplitsOverridden = false;
                         calculatePrice();
-                    });
-                    el.addEventListener('change', () => {
-                        liveSplitsOverridden = false;
-                        calculatePrice();
-                    });
+                    };
+                    el.addEventListener('input', handler);
+                    el.addEventListener('change', handler);
                 });
 
                 ['split-energy-input', 'split-filament-input', 'split-pension-input', 'split-extra-input'].forEach(id => {
-                    const el = $(id);
-                    if (!el) return;
-                    el.addEventListener('input', handleLiveSplitManualChange);
-                    el.addEventListener('change', handleLiveSplitManualChange);
-                });
-
-                ['pct-input-energy', 'pct-input-filament', 'pct-input-pension', 'pct-input-extra'].forEach(id => {
-                    const el = $(id);
-                    if (!el) return;
-                    el.addEventListener('input', handleBoxPercentageChange);
-                    el.addEventListener('change', handleBoxPercentageChange);
-                });
-
-                $('mode-pct-btn')?.addEventListener('click', () => {
-                    appSettings.splitMode = 'percentage';
-                    liveSplitsOverridden = false;
-                    saveSettingsToStorage();
-                    updateSplitModeButtonsUI();
-                    calculatePrice();
-                    showToast('División por porcentaje propio activada', '📊');
-                });
-
-                $('mode-cost-btn')?.addEventListener('click', () => {
-                    appSettings.splitMode = 'cost';
-                    liveSplitsOverridden = false;
-                    saveSettingsToStorage();
-                    updateSplitModeButtonsUI();
-                    calculatePrice();
-                    showToast('División según costos reales activada', '⚙️');
-                });
-
-                $('auto-balance-extra-btn')?.addEventListener('click', handleAutoBalanceExtraPercentage);
-
-                $('reset-live-splits-btn')?.addEventListener('click', () => {
-                    liveSplitsOverridden = false;
-                    calculatePrice();
-                    showToast('División recalculada', '🔄');
-                });
-
-                document.querySelectorAll('.div-label-input').forEach(inp => {
-                    inp.addEventListener('input', handleDivisionLabelEdit);
-                    inp.addEventListener('change', handleDivisionLabelEdit);
-                });
-
-                $('qty-minus')?.addEventListener('click', () => {
-                    const qtyEl = $('quantity-input');
-                    if (!qtyEl) return;
-                    const val = parseInt(qtyEl.value, 10) || 1;
-                    if (val > 1) {
-                        qtyEl.value = val - 1;
-                        liveSplitsOverridden = false;
-                        calculatePrice();
-                    }
-                });
-
-                $('qty-plus')?.addEventListener('click', () => {
-                    const qtyEl = $('quantity-input');
-                    if (!qtyEl) return;
-                    const val = parseInt(qtyEl.value, 10) || 1;
-                    qtyEl.value = val + 1;
-                    liveSplitsOverridden = false;
-                    calculatePrice();
-                });
-
+// ... existing code ... -->
                 $('reset-calc-btn')?.addEventListener('click', () => {
                     if ($('project-name')) $('project-name').value = '';
                     if ($('weight-grams')) $('weight-grams').value = '';
@@ -2141,46 +1299,11 @@
                     if ($('extra-cost')) $('extra-cost').value = 0;
                     if ($('profit-margin')) $('profit-margin').value = appSettings.defaultProfit;
                     if ($('profit-margin-number')) $('profit-margin-number').value = appSettings.defaultProfit;
+                    manualPriceMode = null;
                     liveSplitsOverridden = false;
                     calculatePrice();
                     showToast('Campos reiniciados', '🧹');
                 });
 
                 $('save-quote-btn')?.addEventListener('click', handleSaveQuote);
-                $('copy-quote-btn')?.addEventListener('click', copyQuoteToClipboard);
-
-                document.querySelectorAll('.open-withdraw-btn').forEach(btn => {
-                    btn.addEventListener('click', () => openWithdrawModal(btn.dataset.withdrawKey));
-                });
-
-                $('close-withdraw-btn')?.addEventListener('click', closeWithdrawModal);
-                $('cancel-withdraw-btn')?.addEventListener('click', closeWithdrawModal);
-                $('confirm-withdraw-btn')?.addEventListener('click', handleConfirmWithdraw);
-                $('apply-exact-balance-btn')?.addEventListener('click', handleApplyExactBalance);
-                $('withdraw-modal')?.addEventListener('click', e => {
-                    if (e.target === $('withdraw-modal')) closeWithdrawModal();
-                });
-
-                const openBtn = $('openSettingsBtn');
-                if (openBtn) {
-                    openBtn.addEventListener('click', openSettingsModal);
-                }
-
-                $('close-settings-btn')?.addEventListener('click', closeSettingsModal);
-                $('cancel-settings-btn')?.addEventListener('click', closeSettingsModal);
-                $('add-filament-btn')?.addEventListener('click', handleAddFilament);
-                $('save-settings-btn')?.addEventListener('click', handleSaveSettings);
-                $('restore-defaults-btn')?.addEventListener('click', handleRestoreDefaults);
-                $('settingsModal')?.addEventListener('click', e => {
-                    if (e.target === $('settingsModal')) closeSettingsModal();
-                });
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initApp);
-            }
-            initApp();
-        })();
-    </script>
-</body>
-</html>
+// ... existing code ... -->
