@@ -21,17 +21,17 @@
                         rune: ['Cinzel', 'serif'],
                     },
                     colors: {
-                        obsidian: '#080706',
-                        stoneDark: '#12100C',
-                        stoneCard: '#181510',
-                        goldLight: '#FFE55C',
+                        obsidian: '#070604',
+                        stoneDark: '#110E0A',
+                        stoneCard: '#18140E',
+                        goldLight: '#FFF0A8',
                         goldPrimary: '#FFD700',
-                        goldMetallic: '#D4AF37',
-                        goldDeep: '#996515',
+                        goldMetallic: '#F5B82E',
+                        goldDeep: '#B87D14',
                     },
                     boxShadow: {
-                        'gold-glow': '0 0 25px -5px rgba(212, 175, 55, 0.35)',
-                        'gold-intense': '0 0 35px rgba(255, 215, 0, 0.45)',
+                        'gold-glow': '0 0 25px -5px rgba(245, 184, 46, 0.35)',
+                        'gold-intense': '0 0 35px rgba(255, 215, 0, 0.48)',
                     }
                 }
             }
@@ -40,65 +40,65 @@
 
     <style>
         body {
-            background-color: #080706;
+            background-color: #070604;
             color: #F5F2EB;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
 
         .text-gold-gradient {
-            background: linear-gradient(135deg, #FFF099 0%, #FFD700 35%, #D4AF37 70%, #AA771C 100%);
+            background: linear-gradient(135deg, #FFF0A8 0%, #FFD700 35%, #F5B82E 70%, #B87D14 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .btn-gold {
-            background: linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #B8860B 100%);
-            color: #0B0A08;
+            background: linear-gradient(135deg, #FFD700 0%, #F5B82E 50%, #B87D14 100%);
+            color: #070604;
             font-weight: 700;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 4px 15px rgba(245, 184, 46, 0.32);
         }
         .btn-gold:hover {
-            background: linear-gradient(135deg, #FFE853 0%, #E5C158 50%, #C9961A 100%);
-            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, #FFF0A8 0%, #FFD700 50%, #D99B26 100%);
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.52);
         }
         .btn-gold:active {
             transform: scale(0.98);
         }
 
         .glass-stone {
-            background: rgba(20, 17, 13, 0.86);
+            background: rgba(17, 14, 10, 0.88);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(212, 175, 55, 0.32);
+            border: 1px solid rgba(245, 184, 46, 0.32);
         }
 
         .input-gold {
-            background-color: #0c0a07 !important;
-            border: 1px solid rgba(212, 175, 55, 0.48);
-            color: #ffe89e !important;
-            -webkit-text-fill-color: #ffe89e;
+            background-color: #0B0906 !important;
+            border: 1px solid rgba(245, 184, 46, 0.48);
+            color: #FFF0A8 !important;
+            -webkit-text-fill-color: #FFF0A8;
             caret-color: #FFD700;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .input-gold::placeholder {
-            color: rgba(212, 175, 55, 0.38);
-            -webkit-text-fill-color: rgba(212, 175, 55, 0.38);
+            color: rgba(245, 184, 46, 0.38);
+            -webkit-text-fill-color: rgba(245, 184, 46, 0.38);
         }
         .input-gold:focus {
             outline: none;
-            background-color: #0c0a07 !important;
+            background-color: #0B0906 !important;
             border-color: #FFD700;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff;
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF;
             box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.22);
         }
 
         select.input-gold option {
-            background-color: #12100C;
-            color: #ffe89e;
+            background-color: #110E0A;
+            color: #FFF0A8;
         }
 
         input[type=number]::-webkit-inner-spin-button,
@@ -114,14 +114,14 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #0B0A08;
+            background: #070604;
         }
         ::-webkit-scrollbar-thumb {
-            background: #5C4716;
+            background: #6B4D14;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #D4AF37;
+            background: #F5B82E;
         }
 
         .gear-spin:hover svg,
@@ -129,11 +129,20 @@
             transform: rotate(65deg);
         }
 
-        #openSettingsBtn {
-            pointer-events: auto !important;
+        /* GARANTÍA DE INTERACCIÓN PARA LA TUERCA Y MODALES EN IOS / ANDROID / ESCRITORIO */
+        header {
             position: relative;
             z-index: 50;
+        }
+
+        #openSettingsBtn {
+            position: relative;
+            z-index: 50;
+            pointer-events: auto !important;
             cursor: pointer;
+            min-width: 48px;
+            min-height: 48px;
+            touch-action: manipulation;
         }
 
         #settingsModal {
@@ -165,13 +174,13 @@
 
     <!-- FONDO ARTÍSTICO: ROCA VOLCÁNICA OSCURA, VETAS DORADAS Y RUNA FEHU METÁLICA -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center" aria-hidden="true">
-        <div class="absolute w-[600px] h-[600px] rounded-full bg-amber-500/10 blur-[130px]"></div>
+        <div class="absolute w-[620px] h-[620px] rounded-full bg-amber-500/10 blur-[130px]"></div>
 
         <svg class="w-full h-full object-cover opacity-55" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <filter id="rockTexture" x="-10%" y="-10%" width="120%" height="120%">
                     <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="5" seed="14" result="noise"/>
-                    <feDiffuseLighting in="noise" lighting-color="#D4AF37" surfaceScale="2.2" result="light">
+                    <feDiffuseLighting in="noise" lighting-color="#F5B82E" surfaceScale="2.2" result="light">
                         <feDistantLight azimuth="45" elevation="55"/>
                     </feDiffuseLighting>
                     <feComposite in="SourceGraphic" in2="light" operator="arithmetic" k1="1.1" k2="0.35" k3="0" k4="0"/>
@@ -184,7 +193,7 @@
                     <feOffset in="shadowBlur" dx="6" dy="10" result="shadowOffset"/>
                     <feFlood flood-color="#000000" flood-opacity="0.85" result="shadowColor"/>
                     <feComposite in="shadowColor" in2="shadowOffset" operator="in" result="dropShadow"/>
-                    <feSpecularLighting in="goldNoise" surfaceScale="4" specularConstant="1.1" specularExponent="25" lighting-color="#FFF3A1" result="specOut">
+                    <feSpecularLighting in="goldNoise" surfaceScale="4" specularConstant="1.1" specularExponent="25" lighting-color="#FFF0A8" result="specOut">
                         <fePointLight x="350" y="250" z="220"/>
                     </feSpecularLighting>
                     <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClipped"/>
@@ -196,23 +205,23 @@
                 </filter>
 
                 <linearGradient id="fehuGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFE866"/>
-                    <stop offset="28%" stop-color="#D4AF37"/>
-                    <stop offset="60%" stop-color="#AA771C"/>
+                    <stop offset="0%" stop-color="#FFF0A8"/>
+                    <stop offset="28%" stop-color="#FFD700"/>
+                    <stop offset="60%" stop-color="#F5B82E"/>
                     <stop offset="85%" stop-color="#FFD700"/>
-                    <stop offset="100%" stop-color="#704B0A"/>
+                    <stop offset="100%" stop-color="#B87D14"/>
                 </linearGradient>
 
                 <linearGradient id="veinGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.05"/>
-                    <stop offset="40%" stop-color="#FFD700" stop-opacity="0.55"/>
-                    <stop offset="70%" stop-color="#B8860B" stop-opacity="0.4"/>
+                    <stop offset="0%" stop-color="#F5B82E" stop-opacity="0.05"/>
+                    <stop offset="40%" stop-color="#FFD700" stop-opacity="0.58"/>
+                    <stop offset="70%" stop-color="#B87D14" stop-opacity="0.42"/>
                     <stop offset="100%" stop-color="#FFD700" stop-opacity="0.05"/>
                 </linearGradient>
             </defs>
 
-            <rect width="1000" height="1000" fill="#090806"/>
-            <rect width="1000" height="1000" fill="#120F0A" opacity="0.55" filter="url(#rockTexture)"/>
+            <rect width="1000" height="1000" fill="#070604"/>
+            <rect width="1000" height="1000" fill="#110E0A" opacity="0.55" filter="url(#rockTexture)"/>
 
             <g fill="none" stroke="url(#veinGold)" stroke-linecap="round">
                 <path d="M 140 80 Q 260 220 340 310 T 450 430" stroke-width="2.2"/>
@@ -227,12 +236,12 @@
             </g>
 
             <!-- RUNA FEHU (ᚠ) CENTRAL EN RELIEVE DORADO -->
-            <g transform="translate(500, 500) scale(1.12) translate(-500, -500)" filter="url(#fehuRelief)" opacity="0.42">
-                <rect x="422" y="190" width="46" height="620" rx="14" fill="url(#fehuGoldGrad)" stroke="#FFF099" stroke-width="1.5"/>
+            <g transform="translate(500, 500) scale(1.12) translate(-500, -500)" filter="url(#fehuRelief)" opacity="0.44">
+                <rect x="422" y="190" width="46" height="620" rx="14" fill="url(#fehuGoldGrad)" stroke="#FFF0A8" stroke-width="1.5"/>
                 <path d="M 446 392 L 605 225 C 618 211 638 225 636 242 L 632 262 C 630 270 625 277 618 284 L 456 452 Z"
-                      fill="url(#fehuGoldGrad)" stroke="#FFF099" stroke-width="1.5" stroke-linejoin="round"/>
+                      fill="url(#fehuGoldGrad)" stroke="#FFF0A8" stroke-width="1.5" stroke-linejoin="round"/>
                 <path d="M 446 545 L 615 368 C 628 354 648 368 646 385 L 642 405 C 640 413 635 420 628 427 L 456 606 Z"
-                      fill="url(#fehuGoldGrad)" stroke="#FFF099" stroke-width="1.5" stroke-linejoin="round"/>
+                      fill="url(#fehuGoldGrad)" stroke="#FFF0A8" stroke-width="1.5" stroke-linejoin="round"/>
             </g>
         </svg>
     </div>
@@ -249,7 +258,7 @@
     <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 flex flex-col">
 
         <!-- ENCABEZADO CON LOGO FEHU Y TUERCA DE AJUSTES -->
-        <header class="relative z-40 flex items-center justify-between mb-8">
+        <header class="relative z-50 flex items-center justify-between mb-8">
             <div class="flex items-center gap-3.5">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-yellow-900/20 border border-goldMetallic/50 flex items-center justify-center shadow-gold-glow shrink-0">
                     <span class="font-rune text-3xl font-extrabold text-gold-gradient select-none">ᚠ</span>
@@ -267,10 +276,11 @@
             <!-- BOTÓN TUERCA / ENGRANAJE DE AJUSTES -->
             <button id="openSettingsBtn"
                     type="button"
-                    onclick="window.openSettingsModal && window.openSettingsModal(event)"
+                    data-open-settings="true"
+                    onclick="window.openSettingsModal(event)"
                     aria-label="Abrir configuración de precios"
                     title="Configurar precios de filamento, energía y márgenes"
-                    class="gear-spin touch-manipulation group flex items-center gap-2.5 px-4 py-3 rounded-2xl glass-stone hover:border-goldPrimary hover:shadow-gold-glow active:scale-95 transition-all duration-200 shrink-0">
+                    class="gear-spin group flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl glass-stone hover:border-goldPrimary hover:shadow-gold-glow active:scale-95 transition-all duration-200 shrink-0">
                 <span class="text-xs sm:text-sm font-semibold text-amber-100/90 group-hover:text-goldPrimary transition-colors hidden sm:inline pointer-events-none">
                     Ajustes
                 </span>
@@ -312,18 +322,18 @@
                             Material / Filamento
                         </label>
                         <span id="selected-filament-rate" class="text-xs font-semibold text-goldPrimary">
-                            $24.000 / kg
+                            $22.000 / kg
                         </span>
                     </div>
                     <div class="relative">
                         <select id="materialSelect"
                                 class="w-full px-4 py-3.5 rounded-2xl input-gold text-sm font-medium appearance-none cursor-pointer pr-10">
-                            <option value="pla" selected>PLA Standard ($24.000/kg)</option>
-                            <option value="pla-silk">PLA Silk / Especial ($32.000/kg)</option>
-                            <option value="petg">PETG Alta Resistencia ($28.000/kg)</option>
-                            <option value="abs">ABS / ASA Técnico ($30.000/kg)</option>
-                            <option value="tpu">TPU Flexible ($35.000/kg)</option>
-                            <option value="resin">Resina Estándar ($42.000/kg)</option>
+                            <option value="pla" selected>PLA Standard ($22.000/kg)</option>
+                            <option value="pla-silk">PLA Silk / Especial ($30.000/kg)</option>
+                            <option value="petg">PETG Alta Resistencia ($26.000/kg)</option>
+                            <option value="abs">ABS / ASA Técnico ($28.000/kg)</option>
+                            <option value="tpu">TPU Flexible ($34.000/kg)</option>
+                            <option value="resin">Resina Estándar ($45.000/kg)</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-goldPrimary">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -501,7 +511,7 @@
                             <div class="flex justify-between items-center text-amber-100/80">
                                 <span class="flex items-center gap-2">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                    Electricidad
+                                    Electricidad (<span id="breakdown-kwh-used">0.38</span> kWh)
                                 </span>
                                 <span id="breakdown-energy" class="font-semibold text-amber-50">$0</span>
                             </div>
@@ -889,8 +899,8 @@
                         <p class="text-xs text-amber-200/60">Modifica tarifas de filamentos, luz y máquina</p>
                     </div>
                 </div>
-                <button type="button" id="close-settings-btn" onclick="window.closeSettingsModal && window.closeSettingsModal()" class="touch-manipulation p-2 rounded-xl text-amber-200/70 hover:text-goldPrimary hover:bg-amber-500/10 transition-colors cursor-pointer">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button type="button" id="close-settings-btn" data-close-settings="true" onclick="window.closeSettingsModal(event)" class="touch-manipulation p-2.5 rounded-xl text-amber-200/70 hover:text-goldPrimary hover:bg-amber-500/10 transition-colors cursor-pointer">
+                    <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </button>
@@ -944,29 +954,18 @@
                     </div>
                 </div>
 
-                <!-- Sección 3: Desgaste, Ganancia y Moneda -->
+                <!-- Sección 3: Desgaste y Moneda -->
                 <div class="border-t border-goldMetallic/20 pt-5">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-goldPrimary mb-3">
-                        3. Desgaste, Ganancia Inicial y Moneda
+                        3. Desgaste de Máquina y Moneda
                     </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="cfg-wear-percent" class="block text-xs text-amber-200/80 mb-1.5">
                                 Desgaste / Mantenimiento (%)
                             </label>
                             <div class="relative">
                                 <input type="number" id="cfg-wear-percent" min="0" max="200" step="1"
-                                       class="w-full min-w-[110px] pl-4 pr-9 py-3 rounded-xl input-gold text-base font-semibold">
-                                <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-goldPrimary">%</span>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="cfg-default-profit" class="block text-xs text-amber-200/80 mb-1.5">
-                                Ganancia inicial (%)
-                            </label>
-                            <div class="relative">
-                                <input type="number" id="cfg-default-profit" min="0" max="1000" step="5"
                                        class="w-full min-w-[110px] pl-4 pr-9 py-3 rounded-xl input-gold text-base font-semibold">
                                 <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-goldPrimary">%</span>
                             </div>
@@ -991,7 +990,7 @@
                 </button>
 
                 <div class="flex items-center gap-3 w-full sm:w-auto">
-                    <button type="button" id="cancel-settings-btn" onclick="window.closeSettingsModal && window.closeSettingsModal()"
+                    <button type="button" id="cancel-settings-btn" data-close-settings="true" onclick="window.closeSettingsModal(event)"
                             class="touch-manipulation flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-goldMetallic/30 text-xs font-medium text-amber-100 hover:bg-amber-500/10 transition-colors cursor-pointer">
                         Cancelar
                     </button>
@@ -1004,13 +1003,13 @@
         </div>
     </div>
 
-    <!-- LÓGICA JAVASCRIPT 100% ÍNTEGRA, LIMPIA Y LIBRE DE ERRORES -->
+    <!-- LÓGICA JAVASCRIPT 100% AUTOCONTENIDA Y BLINDADA -->
     <script>
         (function () {
             'use strict';
 
-            const STORAGE_KEY = 'fehu3d_settings_v2';
-            const LEGACY_KEYS = ['fehu3d_settings_v5', 'fehu3d_settings_v4'];
+            const STORAGE_KEY = 'fehu3d_settings_v3';
+            const LEGACY_KEYS = ['fehu3d_settings_v2', 'fehu3d_settings_v5', 'fehu3d_settings_v4'];
             const SAVED_QUOTES_KEY = 'fehu3d_saved_quotes_v1';
             const LEGACY_QUOTES_KEY = 'fehu_3d_saved_quotes_v1';
 
@@ -1029,12 +1028,12 @@
             };
 
             const DEFAULT_FILAMENTS = [
-                { id: 'pla', name: 'PLA Standard', pricePerKg: 24000 },
-                { id: 'pla-silk', name: 'PLA Silk / Especial', pricePerKg: 32000 },
-                { id: 'petg', name: 'PETG Alta Resistencia', pricePerKg: 28000 },
-                { id: 'abs', name: 'ABS / ASA Técnico', pricePerKg: 30000 },
-                { id: 'tpu', name: 'TPU Flexible', pricePerKg: 35000 },
-                { id: 'resin', name: 'Resina Estándar', pricePerKg: 42000 }
+                { id: 'pla', name: 'PLA Standard', pricePerKg: 22000 },
+                { id: 'pla-silk', name: 'PLA Silk / Especial', pricePerKg: 30000 },
+                { id: 'petg', name: 'PETG Alta Resistencia', pricePerKg: 26000 },
+                { id: 'abs', name: 'ABS / ASA Técnico', pricePerKg: 28000 },
+                { id: 'tpu', name: 'TPU Flexible', pricePerKg: 34000 },
+                { id: 'resin', name: 'Resina Estándar', pricePerKg: 45000 }
             ];
 
             const DEFAULT_SETTINGS = {
@@ -1077,15 +1076,19 @@
                     if (!raw) return cloneDefaultSettings();
 
                     const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') {
+                        throw new Error('Formato de ajustes inválido');
+                    }
+
                     const validFilaments = Array.isArray(parsed.filaments) && parsed.filaments.length > 0
                         ? parsed.filaments.map((f, idx) => ({
-                            id: String(f.id || ('mat_' + idx)),
-                            name: String(f.name || ('Material ' + (idx + 1))),
-                            pricePerKg: Math.max(0, Number(f.pricePerKg) || 0)
+                            id: String((f && f.id) || ('mat_' + idx)),
+                            name: String((f && f.name) || ('Material ' + (idx + 1))),
+                            pricePerKg: Math.max(0, Number(f && f.pricePerKg) || 0)
                         }))
                         : DEFAULT_FILAMENTS.map(f => ({ ...f }));
 
-                    const rawPcts = parsed.boxPercentages || {};
+                    const rawPcts = (parsed.boxPercentages && typeof parsed.boxPercentages === 'object') ? parsed.boxPercentages : {};
                     const validPcts = {
                         energia: rawPcts.energia !== undefined ? Math.max(0, Number(rawPcts.energia) || 0) : DEFAULT_BOX_PERCENTAGES.energia,
                         filamento: rawPcts.filamento !== undefined ? Math.max(0, Number(rawPcts.filamento) || 0) : DEFAULT_BOX_PERCENTAGES.filamento,
@@ -1093,18 +1096,26 @@
                         extra: rawPcts.extra !== undefined ? Math.max(0, Number(rawPcts.extra) || 0) : DEFAULT_BOX_PERCENTAGES.extra
                     };
 
+                    const rawLabels = (parsed.divisionLabels && typeof parsed.divisionLabels === 'object') ? parsed.divisionLabels : {};
+
                     return {
                         ...cloneDefaultSettings(),
                         ...parsed,
+                        currency: typeof parsed.currency === 'string' && parsed.currency.trim() ? parsed.currency.trim() : '$',
+                        kwhPrice: Math.max(0, Number(parsed.kwhPrice) || 0),
+                        printerWatts: Math.max(0, Number(parsed.printerWatts) || 0),
+                        wearPercent: Math.max(0, Number(parsed.wearPercent) || 0),
+                        defaultProfit: Math.max(0, Number(parsed.defaultProfit) || 100),
                         splitMode: parsed.splitMode === 'cost' ? 'cost' : 'percentage',
                         boxPercentages: validPcts,
                         divisionLabels: {
                             ...DEFAULT_DIVISION_LABELS,
-                            ...(parsed.divisionLabels || {})
+                            ...rawLabels
                         },
                         filaments: validFilaments
                     };
                 } catch (err) {
+                    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
                     return cloneDefaultSettings();
                 }
             }
@@ -1113,7 +1124,7 @@
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(appSettings));
                 } catch (err) {
-                    // Ignorar si el navegador restringe almacenamiento
+                    // Ignorar si el almacenamiento local está bloqueado
                 }
             }
 
@@ -1122,8 +1133,12 @@
                     const raw = localStorage.getItem(SAVED_QUOTES_KEY) || localStorage.getItem(LEGACY_QUOTES_KEY);
                     if (!raw) return [];
                     const parsed = JSON.parse(raw);
-                    return Array.isArray(parsed) ? parsed : [];
+                    if (!Array.isArray(parsed)) {
+                        throw new Error('Formato de historial inválido');
+                    }
+                    return parsed;
                 } catch (err) {
+                    try { localStorage.removeItem(SAVED_QUOTES_KEY); } catch (e) {}
                     return [];
                 }
             }
@@ -1132,7 +1147,7 @@
                 try {
                     localStorage.setItem(SAVED_QUOTES_KEY, JSON.stringify(savedQuotes));
                 } catch (err) {
-                    // Ignorar si el navegador restringe almacenamiento
+                    // Ignorar si el almacenamiento local está bloqueado
                 }
             }
 
@@ -1148,68 +1163,884 @@
             let isInitialized = false;
 
             function showToast(message, icon) {
-// ... existing code ... -->
-                const baseProductionCost = materialCost + energyCost + wearCost + totalExtra;
-                const profitAmount = baseProductionCost * (profitPct / 100);
-                const rawTotalBatchPrice = baseProductionCost + profitAmount;
-                const autoUnitPrice = roundToHundred(rawTotalBatchPrice / quantity);
-                const autoTotalBatchPrice = roundToHundred(autoUnitPrice * quantity);
+                try {
+                    const toast = $('toast');
+                    const msgEl = $('toast-message');
+                    const iconEl = $('toast-icon');
+                    if (!toast || !msgEl) return;
 
-                let unitPrice = autoUnitPrice;
-                let totalBatchPrice = autoTotalBatchPrice;
+                    msgEl.textContent = message;
+                    if (iconEl) iconEl.textContent = icon || '✨';
 
-                if (manualPriceMode === 'unit') {
-                    unitPrice = Math.max(0, Number(manualUnitPriceValue) || 0);
-                    totalBatchPrice = Math.round(unitPrice * quantity * 100) / 100;
-                } else if (manualPriceMode === 'total') {
-                    totalBatchPrice = Math.max(0, Number(manualTotalPriceValue) || 0);
-                    unitPrice = quantity > 0 ? Math.round((totalBatchPrice / quantity) * 100) / 100 : totalBatchPrice;
-                }
+                    toast.classList.remove('opacity-0', 'translate-y-4');
+                    toast.classList.add('opacity-100', 'translate-y-0');
 
-                const manualBadge = $('manual-price-badge');
-                const resetManualWrap = $('reset-manual-price-wrap');
-                if (manualBadge && resetManualWrap) {
-                    if (manualPriceMode !== null) {
-                        manualBadge.classList.remove('hidden');
-                        resetManualWrap.classList.remove('hidden');
+                    if (toastTimeout) clearTimeout(toastTimeout);
+                    toastTimeout = setTimeout(() => {
+                        toast.classList.remove('opacity-100', 'translate-y-0');
+                        toast.classList.add('opacity-0', 'translate-y-4');
+                    }, 2600);
+                } catch (e) {}
+            }
+
+            function formatNumberAR(num) {
+                const value = isNaN(num) || !isFinite(num) ? 0 : num;
+                return Math.round(value).toLocaleString('es-AR', {
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                });
+            }
+
+            function formatMoney(amount) {
+                const sym = (appSettings && appSettings.currency) ? appSettings.currency : '$';
+                return sym + formatNumberAR(amount);
+            }
+
+            function roundToHundred(amount) {
+                const val = Number(amount) || 0;
+                if (val <= 0) return 0;
+                return Math.round(val / 100) * 100;
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function updateCurrencyPrefixes() {
+                const sym = (appSettings && appSettings.currency) ? appSettings.currency : '$';
+                document.querySelectorAll('.currency-prefix').forEach(el => {
+                    el.textContent = sym;
+                });
+            }
+
+            function syncDivisionLabelsUI() {
+                const labels = (appSettings && appSettings.divisionLabels) ? appSettings.divisionLabels : DEFAULT_DIVISION_LABELS;
+                document.querySelectorAll('.div-label-input').forEach(input => {
+                    const key = input.getAttribute('data-div-key');
+                    if (key && labels[key] && document.activeElement !== input) {
+                        input.value = labels[key];
+                    }
+                });
+            }
+
+            function syncBoxPercentagesUI() {
+                const pcts = (appSettings && appSettings.boxPercentages) ? appSettings.boxPercentages : DEFAULT_BOX_PERCENTAGES;
+                const map = {
+                    'pct-input-energy': pcts.energia,
+                    'pct-input-filament': pcts.filamento,
+                    'pct-input-pension': pcts.pension,
+                    'pct-input-extra': pcts.extra
+                };
+                Object.keys(map).forEach(id => {
+                    const el = $(id);
+                    if (el && document.activeElement !== el) {
+                        el.value = map[id];
+                    }
+                });
+                updateSplitModeUI();
+            }
+
+            function updateSplitModeUI() {
+                const isPct = appSettings.splitMode !== 'cost';
+                const pctBtn = $('mode-pct-btn');
+                const costBtn = $('mode-cost-btn');
+                const pctStatusBar = $('pct-status-bar');
+
+                if (pctBtn && costBtn) {
+                    if (isPct) {
+                        pctBtn.className = 'touch-manipulation py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer bg-gradient-to-r from-amber-400 to-yellow-500 text-obsidian shadow-sm';
+                        costBtn.className = 'touch-manipulation py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer text-amber-200/75 hover:text-goldLight';
                     } else {
-                        manualBadge.classList.add('hidden');
-                        resetManualWrap.classList.add('hidden');
+                        costBtn.className = 'touch-manipulation py-1.5 px-2.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer bg-gradient-to-r from-amber-400 to-yellow-500 text-obsidian shadow-sm';
+                        pctBtn.className = 'touch-manipulation py-1.5 px-2.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer text-amber-200/75 hover:text-goldLight';
                     }
                 }
 
-                if ($('grams-per-unit-badge')) $('grams-per-unit-badge').textContent = formattedGramsPerUnit + ' g c/u';
-                if ($('breakdown-grams-per-unit')) $('breakdown-grams-per-unit').textContent = formattedGramsPerUnit + 'g';
-                if ($('batch-pieces-badge')) $('batch-pieces-badge').textContent = quantity + (quantity === 1 ? ' pieza' : ' piezas');
-
-                const unitPriceInp = $('unit-price-input');
-                const batchTotalInp = $('batch-total-input');
-                if (unitPriceInp && document.activeElement !== unitPriceInp) {
-                    unitPriceInp.value = Math.round(unitPrice);
-                }
-                if (batchTotalInp && document.activeElement !== batchTotalInp) {
-                    batchTotalInp.value = Math.round(totalBatchPrice);
+                if (pctStatusBar) {
+                    pctStatusBar.style.display = isPct ? 'flex' : 'none';
                 }
 
-                if ($('batch-total-label')) {
-                    $('batch-total-label').textContent = quantity === 1
-                        ? 'Total del lote (1 pieza):'
-                        : 'Total del lote (' + quantity + ' piezas):';
-                }
+                updatePctSumStatus();
+            }
 
-                if ($('breakdown-material')) $('breakdown-material').textContent = formatMoney(materialCost);
-                if ($('breakdown-energy')) $('breakdown-energy').textContent = formatMoney(energyCost);
-                if ($('breakdown-wear')) $('breakdown-wear').textContent = formatMoney(wearCost);
-// ... existing code ... -->
-                    } else {
-                        splitEnergyVal = energyCost;
-                        splitFilamentVal = materialCost;
-                        splitPensionVal = wearCost;
-                        splitExtraVal = Math.max(0, totalBatchPrice - (energyCost + materialCost + wearCost));
+            function updatePctSumStatus() {
+                const pcts = appSettings.boxPercentages || DEFAULT_BOX_PERCENTAGES;
+                const sum = Math.round(((Number(pcts.energia) || 0) + (Number(pcts.filamento) || 0) + (Number(pcts.pension) || 0) + (Number(pcts.extra) || 0)) * 100) / 100;
+                const badge = $('pct-sum-badge');
+                const autoBtn = $('auto-balance-extra-btn');
+                if (!badge) return;
+
+                if (Math.abs(sum - 100) < 0.01) {
+                    badge.textContent = 'Suma: 100% ✓';
+                    badge.className = 'font-bold text-emerald-400';
+                    if (autoBtn) autoBtn.classList.add('hidden');
+                } else if (sum < 100) {
+                    const diff = Math.round((100 - sum) * 100) / 100;
+                    badge.textContent = 'Suma: ' + sum + '% (Falta ' + diff + '%)';
+                    badge.className = 'font-bold text-amber-300';
+                    if (autoBtn) autoBtn.classList.remove('hidden');
+                } else {
+                    const diff = Math.round((sum - 100) * 100) / 100;
+                    badge.textContent = 'Suma: ' + sum + '% (Excede ' + diff + '%)';
+                    badge.className = 'font-bold text-red-400';
+                    if (autoBtn) autoBtn.classList.remove('hidden');
+                }
+            }
+
+            function populateMaterials(selectedIdToKeep) {
+                try {
+                    const select = $('materialSelect');
+                    if (!select) return;
+
+                    if (!Array.isArray(appSettings.filaments) || appSettings.filaments.length === 0) {
+                        appSettings.filaments = DEFAULT_FILAMENTS.map(f => ({ ...f }));
                     }
 
-                    if (sEnergyInp) sEnergyInp.value = Math.round(splitEnergyVal);
-// ... existing code ... -->
+                    const previousId = selectedIdToKeep || select.value;
+                    select.innerHTML = '';
+
+                    appSettings.filaments.forEach(mat => {
+                        const opt = document.createElement('option');
+                        opt.value = mat.id;
+                        opt.textContent = mat.name + ' (' + formatMoney(mat.pricePerKg) + '/kg)';
+                        select.appendChild(opt);
+                    });
+
+                    const exists = appSettings.filaments.some(f => f.id === previousId);
+                    select.value = exists ? previousId : appSettings.filaments[0].id;
+                } catch (err) {
+                    // Respaldo seguro
+                }
+            }
+
+            function getSelectedFilament() {
+                const select = $('materialSelect');
+                const selectedId = select ? select.value : 'pla';
+                if (!Array.isArray(appSettings.filaments) || appSettings.filaments.length === 0) {
+                    appSettings.filaments = DEFAULT_FILAMENTS.map(f => ({ ...f }));
+                }
+                return appSettings.filaments.find(f => f.id === selectedId) || appSettings.filaments[0];
+            }
+
+            function calculatePrice() {
+                try {
+                    const filament = getSelectedFilament();
+                    const rateLabel = $('selected-filament-rate');
+                    if (rateLabel) rateLabel.textContent = formatMoney(filament.pricePerKg) + ' / kg';
+
+                    const totalGrams = Math.max(0, parseFloat($('weight-grams')?.value) || 0);
+                    const quantity = Math.max(1, parseInt($('quantity-input')?.value, 10) || 1);
+                    const hours = Math.max(0, parseFloat($('time-hours')?.value) || 0);
+                    const minutes = Math.max(0, parseFloat($('time-minutes')?.value) || 0);
+                    const totalExtra = Math.max(0, parseFloat($('extra-cost')?.value) || 0);
+                    const profitPct = Math.max(0, parseFloat($('profit-margin-number')?.value ?? $('profit-margin')?.value) || 0);
+
+                    const gramsPerUnit = totalGrams / quantity;
+                    const formattedGramsPerUnit = Number.isInteger(gramsPerUnit) ? gramsPerUnit : gramsPerUnit.toFixed(1);
+                    const totalHours = hours + (minutes / 60);
+
+                    const materialCost = (totalGrams / 1000) * filament.pricePerKg;
+                    const kwhUsed = (appSettings.printerWatts / 1000) * totalHours;
+                    const energyCost = kwhUsed * appSettings.kwhPrice;
+                    const wearCost = (materialCost + energyCost) * (appSettings.wearPercent / 100);
+
+                    const baseProductionCost = materialCost + energyCost + wearCost + totalExtra;
+                    const profitAmount = baseProductionCost * (profitPct / 100);
+                    const rawTotalBatchPrice = baseProductionCost + profitAmount;
+
+                    // Redondeo automático al múltiplo de 100 más cercano
+                    const autoUnitPrice = roundToHundred(rawTotalBatchPrice / quantity);
+                    const autoTotalBatchPrice = roundToHundred(autoUnitPrice * quantity);
+
+                    let unitPrice = autoUnitPrice;
+                    let totalBatchPrice = autoTotalBatchPrice;
+
+                    if (manualPriceMode === 'unit') {
+                        unitPrice = Math.max(0, Number(manualUnitPriceValue) || 0);
+                        totalBatchPrice = Math.round(unitPrice * quantity * 100) / 100;
+                    } else if (manualPriceMode === 'total') {
+                        totalBatchPrice = Math.max(0, Number(manualTotalPriceValue) || 0);
+                        unitPrice = quantity > 0 ? Math.round((totalBatchPrice / quantity) * 100) / 100 : totalBatchPrice;
+                    }
+
+                    const manualBadge = $('manual-price-badge');
+                    const resetManualWrap = $('reset-manual-price-wrap');
+                    if (manualBadge && resetManualWrap) {
+                        if (manualPriceMode !== null) {
+                            manualBadge.classList.remove('hidden');
+                            resetManualWrap.classList.remove('hidden');
+                        } else {
+                            manualBadge.classList.add('hidden');
+                            resetManualWrap.classList.add('hidden');
+                        }
+                    }
+
+                    if ($('grams-per-unit-badge')) $('grams-per-unit-badge').textContent = formattedGramsPerUnit + ' g c/u';
+                    if ($('breakdown-grams-per-unit')) $('breakdown-grams-per-unit').textContent = formattedGramsPerUnit + 'g';
+                    if ($('batch-pieces-badge')) $('batch-pieces-badge').textContent = quantity + (quantity === 1 ? ' pieza' : ' piezas');
+
+                    const unitPriceInp = $('unit-price-input');
+                    const batchTotalInp = $('batch-total-input');
+                    if (unitPriceInp && document.activeElement !== unitPriceInp) {
+                        unitPriceInp.value = Math.round(unitPrice);
+                    }
+                    if (batchTotalInp && document.activeElement !== batchTotalInp) {
+                        batchTotalInp.value = Math.round(totalBatchPrice);
+                    }
+
+                    if ($('batch-total-label')) {
+                        $('batch-total-label').textContent = quantity === 1
+                            ? 'Total del lote (1 pieza):'
+                            : 'Total del lote (' + quantity + ' piezas):';
+                    }
+
+                    if ($('breakdown-material')) $('breakdown-material').textContent = formatMoney(materialCost);
+                    if ($('breakdown-kwh-used')) $('breakdown-kwh-used').textContent = kwhUsed.toFixed(2);
+                    if ($('breakdown-energy')) $('breakdown-energy').textContent = formatMoney(energyCost);
+                    if ($('breakdown-wear')) $('breakdown-wear').textContent = formatMoney(wearCost);
+                    if ($('breakdown-base-cost')) $('breakdown-base-cost').textContent = formatMoney(baseProductionCost);
+
+                    const effectiveProfit = Math.max(0, totalBatchPrice - baseProductionCost);
+                    if ($('breakdown-profit')) $('breakdown-profit').textContent = '+' + formatMoney(effectiveProfit);
+
+                    const extraRow = $('breakdown-extra-row');
+                    if (extraRow) {
+                        if (totalExtra > 0) {
+                            extraRow.classList.remove('hidden');
+                            if ($('breakdown-extra')) $('breakdown-extra').textContent = formatMoney(totalExtra);
+                        } else {
+                            extraRow.classList.add('hidden');
+                        }
+                    }
+
+                    if ($('total-weight-time-summary')) {
+                        $('total-weight-time-summary').textContent =
+                            totalGrams + 'g totales (' + formattedGramsPerUnit + 'g c/u) · ' + Math.floor(hours) + 'h ' + Math.floor(minutes) + 'm';
+                    }
+
+                    const sEnergyInp = $('split-energy-input');
+                    const sFilamentInp = $('split-filament-input');
+                    const sPensionInp = $('split-pension-input');
+                    const sExtraInp = $('split-extra-input');
+
+                    let splitEnergyVal = 0;
+                    let splitFilamentVal = 0;
+                    let splitPensionVal = 0;
+                    let splitExtraVal = 0;
+
+                    if (!liveSplitsOverridden) {
+                        if (appSettings.splitMode !== 'cost') {
+                            const pcts = appSettings.boxPercentages || DEFAULT_BOX_PERCENTAGES;
+                            splitEnergyVal = totalBatchPrice * ((Number(pcts.energia) || 0) / 100);
+                            splitFilamentVal = totalBatchPrice * ((Number(pcts.filamento) || 0) / 100);
+                            splitPensionVal = totalBatchPrice * ((Number(pcts.pension) || 0) / 100);
+                            splitExtraVal = totalBatchPrice * ((Number(pcts.extra) || 0) / 100);
+                        } else {
+                            splitEnergyVal = energyCost;
+                            splitFilamentVal = materialCost;
+                            splitPensionVal = wearCost;
+                            splitExtraVal = Math.max(0, totalBatchPrice - (energyCost + materialCost + wearCost));
+                        }
+
+                        if (sEnergyInp) sEnergyInp.value = Math.round(splitEnergyVal);
+                        if (sFilamentInp) sFilamentInp.value = Math.round(splitFilamentVal);
+                        if (sPensionInp) sPensionInp.value = Math.round(splitPensionVal);
+                        if (sExtraInp) sExtraInp.value = Math.round(splitExtraVal);
+                    } else {
+                        splitEnergyVal = Math.max(0, parseFloat(sEnergyInp?.value) || 0);
+                        splitFilamentVal = Math.max(0, parseFloat(sFilamentInp?.value) || 0);
+                        splitPensionVal = Math.max(0, parseFloat(sPensionInp?.value) || 0);
+                        splitExtraVal = Math.max(0, parseFloat(sExtraInp?.value) || 0);
+                    }
+
+                    const sumSplits = splitEnergyVal + splitFilamentVal + splitPensionVal + splitExtraVal;
+                    if ($('bar-energy')) $('bar-energy').style.width = (sumSplits > 0 ? (splitEnergyVal / sumSplits) * 100 : 25) + '%';
+                    if ($('bar-filament')) $('bar-filament').style.width = (sumSplits > 0 ? (splitFilamentVal / sumSplits) * 100 : 25) + '%';
+                    if ($('bar-pension')) $('bar-pension').style.width = (sumSplits > 0 ? (splitPensionVal / sumSplits) * 100 : 25) + '%';
+                    if ($('bar-extra')) $('bar-extra').style.width = (sumSplits > 0 ? (splitExtraVal / sumSplits) * 100 : 25) + '%';
+
+                    currentCalculatedState = {
+                        projectName: ($('project-name')?.value || '').trim(),
+                        materialName: filament.name,
+                        quantity,
+                        unitPrice,
+                        totalBatchPrice,
+                        splits: {
+                            energia: Math.round(splitEnergyVal * 100) / 100,
+                            filamento: Math.round(splitFilamentVal * 100) / 100,
+                            pension: Math.round(splitPensionVal * 100) / 100,
+                            extra: Math.round(splitExtraVal * 100) / 100
+                        }
+                    };
+                } catch (err) {
+                    // Evitar caída silenciosa
+                }
+            }
+
+            // =========================================================================
+            // PRESUPUESTO COMERCIAL EN PESOS ARGENTINOS ($ ... ARS)
+            // =========================================================================
+            function buildClientQuoteMessage() {
+                if (!currentCalculatedState) calculatePrice();
+                const st = currentCalculatedState;
+                const projectTitle = st.projectName || 'Pieza personalizada en impresión 3D';
+                const qtyText = st.quantity === 1 ? '1 unidad' : st.quantity + ' unidades';
+                const unitPriceARS = '$ ' + formatNumberAR(st.unitPrice) + ' ARS';
+                const totalPriceARS = '$ ' + formatNumberAR(st.totalBatchPrice) + ' ARS';
+
+                let lines = [
+                    '✨ *PRESUPUESTO DE IMPRESIÓN 3D* ✨',
+                    '━━━━━━━━━━━━━━━━━━━━━━',
+                    '📌 *Proyecto:* ' + projectTitle,
+                    '🧵 *Material / Acabado:* ' + st.materialName,
+                    '📦 *Cantidad:* ' + qtyText,
+                    ''
+                ];
+
+                if (st.quantity > 1) {
+                    lines.push('💎 *Valor unitario:* ' + unitPriceARS + ' c/u');
+                }
+                lines.push('💰 *TOTAL FINAL:* ' + totalPriceARS);
+                lines.push('━━━━━━━━━━━━━━━━━━━━━━');
+                lines.push('✅ Producción a medida con terminación profesional.');
+                lines.push('Quedo a tu disposición para coordinar colores, detalles y entrega. ¡Muchas gracias!');
+
+                return lines.join('\n');
+            }
+
+            function copyQuoteToClipboard() {
+                const text = buildClientQuoteMessage();
+                const fallbackCopy = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('Presupuesto en ARS copiado', '📋');
+                    } catch (e) {
+                        showToast('No se pudo copiar automáticamente', '⚠️');
+                    }
+                    document.body.removeChild(ta);
+                };
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast('Presupuesto en ARS copiado', '📋'))
+                        .catch(fallbackCopy);
+                } else {
+                    fallbackCopy();
+                }
+            }
+
+            // =========================================================================
+            // PRESUPUESTOS GUARDADOS & CONTROL DE CAJA
+            // =========================================================================
+            function handleSaveQuote() {
+                calculatePrice();
+                if (!currentCalculatedState) return;
+
+                const st = currentCalculatedState;
+                const eVal = Math.max(0, parseFloat($('split-energy-input')?.value) || 0);
+                const fVal = Math.max(0, parseFloat($('split-filament-input')?.value) || 0);
+                const pVal = Math.max(0, parseFloat($('split-pension-input')?.value) || 0);
+                const xVal = Math.max(0, parseFloat($('split-extra-input')?.value) || 0);
+                const totalSum = eVal + fVal + pVal + xVal;
+
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+                const newQuote = {
+                    id: 'q_' + Date.now(),
+                    name: st.projectName || ('Cotización #' + (savedQuotes.length + 1)),
+                    date: dateStr,
+                    material: st.materialName,
+                    quantity: st.quantity,
+                    totalAmount: Math.round((totalSum > 0 ? totalSum : st.totalBatchPrice) * 100) / 100,
+                    divisions: {
+                        energia: Math.round(eVal * 100) / 100,
+                        filamento: Math.round(fVal * 100) / 100,
+                        pension: Math.round(pVal * 100) / 100,
+                        extra: Math.round(xVal * 100) / 100
+                    }
+                };
+
+                savedQuotes.unshift(newQuote);
+                persistSavedQuotes();
+                renderSavedQuotesAndVault();
+                showToast('Presupuesto guardado en caja', '🏛️');
+            }
+
+            function computeVaultTotals() {
+                const totals = { energia: 0, filamento: 0, pension: 0, extra: 0 };
+                savedQuotes.forEach(q => {
+                    if (!q || !q.divisions) return;
+                    totals.energia += Number(q.divisions.energia) || 0;
+                    totals.filamento += Number(q.divisions.filamento) || 0;
+                    totals.pension += Number(q.divisions.pension) || 0;
+                    totals.extra += Number(q.divisions.extra) || 0;
+                });
+                return totals;
+            }
+
+            function renderSavedQuotesAndVault() {
+                try {
+                    const totals = computeVaultTotals();
+                    const grandTotal = totals.energia + totals.filamento + totals.pension + totals.extra;
+
+                    if ($('vault-total-energia')) $('vault-total-energia').textContent = formatMoney(totals.energia);
+                    if ($('vault-total-filamento')) $('vault-total-filamento').textContent = formatMoney(totals.filamento);
+                    if ($('vault-total-pension')) $('vault-total-pension').textContent = formatMoney(totals.pension);
+                    if ($('vault-total-extra')) $('vault-total-extra').textContent = formatMoney(totals.extra);
+                    if ($('grand-vault-total')) $('grand-vault-total').textContent = 'Caja Total: ' + formatMoney(grandTotal);
+
+                    if ($('saved-quotes-count')) {
+                        $('saved-quotes-count').textContent = savedQuotes.length + (savedQuotes.length === 1 ? ' guardado' : ' guardados');
+                    }
+
+                    const listEl = $('saved-quotes-list');
+                    if (!listEl) return;
+
+                    if (savedQuotes.length === 0) {
+                        listEl.innerHTML =
+                            '<div class="text-center py-8 px-4 rounded-2xl bg-black/40 border border-dashed border-goldMetallic/25 text-amber-200/55 text-xs sm:text-sm">' +
+                                'Aún no tienes presupuestos guardados. Calcula una pieza y toca <strong class="text-goldLight">"Guardar Presupuesto"</strong>.' +
+                            '</div>';
+                        return;
+                    }
+
+                    const labels = appSettings.divisionLabels || DEFAULT_DIVISION_LABELS;
+                    const sym = appSettings.currency || '$';
+
+                    listEl.innerHTML = savedQuotes.map(q => {
+                        const divs = q.divisions || { energia: 0, filamento: 0, pension: 0, extra: 0 };
+                        return (
+                            '<div class="p-4 sm:p-5 rounded-2xl bg-black/55 border border-goldMetallic/30 space-y-4" data-quote-id="' + escapeHtml(q.id) + '">' +
+                                '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-goldMetallic/15 pb-3">' +
+                                    '<div class="flex-1 min-w-0">' +
+                                        '<input type="text" data-q-id="' + escapeHtml(q.id) + '" value="' + escapeHtml(q.name) + '"' +
+                                               ' aria-label="Editar nombre del presupuesto"' +
+                                               ' class="q-name-edit w-full bg-transparent text-base font-bold text-goldLight border-b border-transparent focus:border-goldPrimary focus:outline-none">' +
+                                        '<p class="text-[11px] text-amber-200/60 mt-0.5">' +
+                                            escapeHtml(q.date || '') + ' · ' + escapeHtml(q.material || '') + ' · ' + (q.quantity || 1) + ((q.quantity || 1) === 1 ? ' pieza' : ' piezas') +
+                                        '</p>' +
+                                    '</div>' +
+                                    '<div class="flex items-center gap-2.5 self-end sm:self-center">' +
+                                        '<div class="relative w-36">' +
+                                            '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-goldPrimary">' + escapeHtml(sym) + '</span>' +
+                                            '<input type="number" step="any" min="0" data-q-id="' + escapeHtml(q.id) + '" value="' + Math.round(Number(q.totalAmount) || 0) + '"' +
+                                                   ' aria-label="Editar monto total del presupuesto"' +
+                                                   ' class="q-total-edit w-full pl-7 pr-2.5 py-1.5 rounded-xl input-gold text-sm font-extrabold text-right">' +
+                                        '</div>' +
+                                        '<button type="button" data-q-id="' + escapeHtml(q.id) + '" title="Eliminar presupuesto"' +
+                                                ' class="q-delete-btn touch-manipulation p-2 rounded-xl text-stone-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer">' +
+                                            '<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>' +
+                                            '</svg>' +
+                                        '</button>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">' +
+                                    renderSavedDivisionBox(q.id, 'energia', '⚡ ' + (labels.energia || 'Energía'), divs.energia, sym) +
+                                    renderSavedDivisionBox(q.id, 'filamento', '🧵 ' + (labels.filamento || 'Filamento'), divs.filamento, sym) +
+                                    renderSavedDivisionBox(q.id, 'pension', '🛡️ ' + (labels.pension || 'Pensión'), divs.pension, sym) +
+                                    renderSavedDivisionBox(q.id, 'extra', '👑 ' + (labels.extra || 'Extra'), divs.extra, sym) +
+                                '</div>' +
+                            '</div>'
+                        );
+                    }).join('');
+
+                    listEl.querySelectorAll('.q-name-edit').forEach(inp => {
+                        inp.addEventListener('change', () => {
+                            const q = savedQuotes.find(item => item.id === inp.getAttribute('data-q-id'));
+                            if (q) {
+                                q.name = inp.value.trim() || 'Presupuesto sin nombre';
+                                persistSavedQuotes();
+                                showToast('Nombre actualizado', '✏️');
+                            }
+                        });
+                    });
+
+                    listEl.querySelectorAll('.q-total-edit').forEach(inp => {
+                        inp.addEventListener('change', () => {
+                            const q = savedQuotes.find(item => item.id === inp.getAttribute('data-q-id'));
+                            if (!q) return;
+                            const newTotal = Math.max(0, parseFloat(inp.value) || 0);
+                            const oldSum = (Number(q.divisions.energia) || 0) +
+                                           (Number(q.divisions.filamento) || 0) +
+                                           (Number(q.divisions.pension) || 0) +
+                                           (Number(q.divisions.extra) || 0);
+                            q.totalAmount = newTotal;
+                            if (oldSum > 0) {
+                                const ratio = newTotal / oldSum;
+                                q.divisions.energia = Math.round(q.divisions.energia * ratio * 100) / 100;
+                                q.divisions.filamento = Math.round(q.divisions.filamento * ratio * 100) / 100;
+                                q.divisions.pension = Math.round(q.divisions.pension * ratio * 100) / 100;
+                                q.divisions.extra = Math.round(q.divisions.extra * ratio * 100) / 100;
+                            } else {
+                                q.divisions.extra = newTotal;
+                            }
+                            persistSavedQuotes();
+                            renderSavedQuotesAndVault();
+                            showToast('Monto total actualizado', '💰');
+                        });
+                    });
+
+                    listEl.querySelectorAll('.q-div-edit').forEach(inp => {
+                        inp.addEventListener('change', () => {
+                            const q = savedQuotes.find(item => item.id === inp.getAttribute('data-q-id'));
+                            const key = inp.getAttribute('data-div-key');
+                            if (!q || !key) return;
+                            q.divisions[key] = Math.max(0, parseFloat(inp.value) || 0);
+                            q.totalAmount = Math.round((
+                                (Number(q.divisions.energia) || 0) +
+                                (Number(q.divisions.filamento) || 0) +
+                                (Number(q.divisions.pension) || 0) +
+                                (Number(q.divisions.extra) || 0)
+                            ) * 100) / 100;
+                            persistSavedQuotes();
+                            renderSavedQuotesAndVault();
+                            showToast('División actualizada', '✅');
+                        });
+                    });
+
+                    listEl.querySelectorAll('.q-delete-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.getAttribute('data-q-id');
+                            savedQuotes = savedQuotes.filter(item => item.id !== id);
+                            persistSavedQuotes();
+                            renderSavedQuotesAndVault();
+                            showToast('Presupuesto eliminado', '🗑️');
+                        });
+                    });
+                } catch (err) {
+                    // Evitar fallo de renderizado
+                }
+            }
+
+            function renderSavedDivisionBox(quoteId, divKey, labelText, amount, sym) {
+                return (
+                    '<div class="p-2.5 rounded-xl bg-stoneDark/90 border border-goldMetallic/20">' +
+                        '<span class="block text-[10px] font-bold uppercase tracking-wide text-amber-200/75 truncate mb-1">' + escapeHtml(labelText) + '</span>' +
+                        '<div class="relative">' +
+                            '<span class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-goldPrimary">' + escapeHtml(sym) + '</span>' +
+                            '<input type="number" step="any" min="0" data-q-id="' + escapeHtml(quoteId) + '" data-div-key="' + divKey + '" value="' + Math.round(Number(amount) || 0) + '"' +
+                                   ' class="q-div-edit w-full pl-5 pr-1.5 py-1 rounded-lg input-gold text-xs font-bold">' +
+                        '</div>' +
+                    '</div>'
+                );
+            }
+
+            // =========================================================================
+            // MODAL DE RETIRO / EDICIÓN DE SALDO ACUMULADO
+            // =========================================================================
+            function openWithdrawModal(divKey) {
+                activeWithdrawKey = divKey;
+                const totals = computeVaultTotals();
+                const currentBal = totals[divKey] || 0;
+                const labelName = (appSettings.divisionLabels && appSettings.divisionLabels[divKey]) || divKey;
+
+                if ($('withdraw-modal-title')) $('withdraw-modal-title').textContent = 'Fondo: ' + labelName;
+                if ($('withdraw-current-balance')) $('withdraw-current-balance').textContent = formatMoney(currentBal);
+                if ($('withdraw-amount-input')) $('withdraw-amount-input').value = '';
+                if ($('set-exact-balance-input')) $('set-exact-balance-input').value = Math.round(currentBal);
+
+                const modal = $('withdraw-modal');
+                if (modal) {
+                    modal.style.display = 'flex';
+                    modal.classList.add('is-open');
+                }
+            }
+
+            function closeWithdrawModal() {
+                activeWithdrawKey = null;
+                const modal = $('withdraw-modal');
+                if (modal) {
+                    modal.classList.remove('is-open');
+                    modal.style.display = 'none';
+                }
+            }
+
+            function applyDeductionFromVault(divKey, amountToDeduct) {
+                let remaining = Math.max(0, amountToDeduct);
+                if (remaining <= 0) return;
+
+                for (let i = savedQuotes.length - 1; i >= 0 && remaining > 0; i--) {
+                    const q = savedQuotes[i];
+                    if (!q || !q.divisions) continue;
+                    const available = Number(q.divisions[divKey]) || 0;
+                    if (available > 0) {
+                        const take = Math.min(available, remaining);
+                        q.divisions[divKey] = Math.round((available - take) * 100) / 100;
+                        q.totalAmount = Math.round((
+                            (Number(q.divisions.energia) || 0) +
+                            (Number(q.divisions.filamento) || 0) +
+                            (Number(q.divisions.pension) || 0) +
+                            (Number(q.divisions.extra) || 0)
+                        ) * 100) / 100;
+                        remaining = Math.round((remaining - take) * 100) / 100;
+                    }
+                }
+            }
+
+            function handleConfirmWithdraw() {
+                if (!activeWithdrawKey) return;
+                const amount = Math.max(0, parseFloat($('withdraw-amount-input')?.value) || 0);
+                if (amount <= 0) {
+                    showToast('Ingresa un monto mayor a 0', '⚠️');
+                    return;
+                }
+                applyDeductionFromVault(activeWithdrawKey, amount);
+                persistSavedQuotes();
+                renderSavedQuotesAndVault();
+                closeWithdrawModal();
+                showToast('Retiro descontado de caja', '💸');
+            }
+
+            function handleSetExactBalance() {
+                if (!activeWithdrawKey) return;
+                const targetBal = Math.max(0, parseFloat($('set-exact-balance-input')?.value) || 0);
+                const totals = computeVaultTotals();
+                const currentBal = totals[activeWithdrawKey] || 0;
+
+                if (targetBal < currentBal) {
+                    applyDeductionFromVault(activeWithdrawKey, currentBal - targetBal);
+                } else if (targetBal > currentBal) {
+                    const diff = Math.round((targetBal - currentBal) * 100) / 100;
+                    if (savedQuotes.length > 0) {
+                        savedQuotes[0].divisions[activeWithdrawKey] = Math.round(((Number(savedQuotes[0].divisions[activeWithdrawKey]) || 0) + diff) * 100) / 100;
+                        savedQuotes[0].totalAmount = Math.round((
+                            (Number(savedQuotes[0].divisions.energia) || 0) +
+                            (Number(savedQuotes[0].divisions.filamento) || 0) +
+                            (Number(savedQuotes[0].divisions.pension) || 0) +
+                            (Number(savedQuotes[0].divisions.extra) || 0)
+                        ) * 100) / 100;
+                    } else {
+                        const now = new Date();
+                        savedQuotes.unshift({
+                            id: 'q_' + Date.now(),
+                            name: 'Ajuste de Saldo Inicial',
+                            date: now.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+                            material: 'Ajuste Manual',
+                            quantity: 1,
+                            totalAmount: diff,
+                            divisions: {
+                                energia: activeWithdrawKey === 'energia' ? diff : 0,
+                                filamento: activeWithdrawKey === 'filamento' ? diff : 0,
+                                pension: activeWithdrawKey === 'pension' ? diff : 0,
+                                extra: activeWithdrawKey === 'extra' ? diff : 0
+                            }
+                        });
+                    }
+                }
+
+                persistSavedQuotes();
+                renderSavedQuotesAndVault();
+                closeWithdrawModal();
+                showToast('Saldo actualizado', '✅');
+            }
+
+            // =========================================================================
+            // MODAL DE CONFIGURACIÓN (LA TUERCA ⚙️) - APERTURA INFALIBLE
+            // =========================================================================
+            function openSettingsModal(e) {
+                if (e && typeof e.preventDefault === 'function') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                const modal = $('settingsModal');
+                if (!modal) return;
+
+                // Abrir visualmente de inmediato antes de poblar datos
+                modal.style.display = 'flex';
+                modal.classList.add('is-open');
+
+                try {
+                    if ($('cfg-kwh-price')) $('cfg-kwh-price').value = appSettings.kwhPrice;
+                    if ($('cfg-printer-watts')) $('cfg-printer-watts').value = appSettings.printerWatts;
+                    if ($('cfg-wear-percent')) $('cfg-wear-percent').value = appSettings.wearPercent;
+                    if ($('cfg-currency')) $('cfg-currency').value = appSettings.currency;
+                    renderFilamentsEditor();
+                } catch (err) {
+                    appSettings = cloneDefaultSettings();
+                    renderFilamentsEditor();
+                }
+            }
+
+            function closeSettingsModal(e) {
+                if (e && typeof e.preventDefault === 'function') {
+                    e.preventDefault();
+                }
+                const modal = $('settingsModal');
+                if (!modal) return;
+                modal.classList.remove('is-open');
+                modal.style.display = 'none';
+            }
+
+            // Exponer funciones globales de apertura/cierre de ajustes
+            window.openSettingsModal = openSettingsModal;
+            window.closeSettingsModal = closeSettingsModal;
+
+            function renderFilamentsEditor() {
+                const container = $('filaments-list-editor');
+                if (!container) return;
+                container.innerHTML = '';
+
+                if (!Array.isArray(appSettings.filaments) || appSettings.filaments.length === 0) {
+                    appSettings.filaments = DEFAULT_FILAMENTS.map(f => ({ ...f }));
+                }
+
+                appSettings.filaments.forEach((mat, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-col sm:flex-row sm:items-center gap-2.5 bg-black/50 p-3 rounded-2xl border border-goldMetallic/25';
+
+                    row.innerHTML =
+                        '<input type="text" data-index="' + index + '" value="' + escapeHtml(mat.name) + '"' +
+                               ' placeholder="Nombre material"' +
+                               ' class="filament-name-input w-full sm:flex-1 px-3.5 py-2.5 rounded-xl input-gold text-sm font-medium">' +
+                        '<div class="flex items-center gap-2 justify-between sm:justify-end">' +
+                            '<div class="relative flex-1 sm:w-44 min-w-[140px]">' +
+                                '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-goldPrimary">' + escapeHtml(appSettings.currency) + '</span>' +
+                                '<input type="number" min="0" step="any" data-index="' + index + '" value="' + mat.pricePerKg + '"' +
+                                       ' class="filament-price-input w-full pl-7 pr-11 py-2.5 rounded-xl input-gold text-base font-bold text-right">' +
+                                '<span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-goldMetallic">/kg</span>' +
+                            '</div>' +
+                            '<button type="button" data-index="' + index + '" title="Eliminar material"' +
+                                    ' class="remove-filament-btn touch-manipulation p-2.5 rounded-xl text-stone-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer shrink-0">' +
+                                '<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>' +
+                                '</svg>' +
+                            '</button>' +
+                        '</div>';
+
+                    container.appendChild(row);
+                });
+
+                container.querySelectorAll('.remove-filament-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (appSettings.filaments.length <= 1) {
+                            showToast('Debe existir al menos 1 material', '⚠️');
+                            return;
+                        }
+                        syncDraftFilamentsFromDOM();
+                        const idx = parseInt(btn.getAttribute('data-index'), 10);
+                        appSettings.filaments.splice(idx, 1);
+                        renderFilamentsEditor();
+                    });
+                });
+            }
+
+            function syncDraftFilamentsFromDOM() {
+                const nameInputs = document.querySelectorAll('.filament-name-input');
+                const priceInputs = document.querySelectorAll('.filament-price-input');
+                const updated = [];
+
+                nameInputs.forEach((nameEl, i) => {
+                    const existing = appSettings.filaments[i] || { id: 'mat_' + Date.now() + '_' + i };
+                    const cleanName = nameEl.value.trim() || ('Material ' + (i + 1));
+                    const cleanPrice = Math.max(0, parseFloat(priceInputs[i]?.value) || 0);
+                    updated.push({
+                        id: existing.id,
+                        name: cleanName,
+                        pricePerKg: cleanPrice
+                    });
+                });
+
+                if (updated.length > 0) {
+                    appSettings.filaments = updated;
+                }
+            }
+
+            function handleSaveSettings() {
+                syncDraftFilamentsFromDOM();
+
+                const newCurrency = ($('cfg-currency')?.value || '$').trim() || '$';
+                const newKwh = Math.max(0, parseFloat($('cfg-kwh-price')?.value) || 0);
+                const newWatts = Math.max(0, parseFloat($('cfg-printer-watts')?.value) || 0);
+                const newWear = Math.max(0, parseFloat($('cfg-wear-percent')?.value) || 0);
+
+                appSettings.currency = newCurrency;
+                appSettings.kwhPrice = newKwh;
+                appSettings.printerWatts = newWatts;
+                appSettings.wearPercent = newWear;
+
+                saveSettingsToStorage();
+                updateCurrencyPrefixes();
+                populateMaterials();
+                liveSplitsOverridden = false;
+                calculatePrice();
+                renderSavedQuotesAndVault();
+                closeSettingsModal();
+                showToast('Ajustes guardados correctamente', '⚙️');
+            }
+
+            function handleRestoreDefaults() {
+                appSettings = cloneDefaultSettings();
+                saveSettingsToStorage();
+                updateCurrencyPrefixes();
+                syncDivisionLabelsUI();
+                syncBoxPercentagesUI();
+                populateMaterials('pla');
+                if ($('cfg-kwh-price')) $('cfg-kwh-price').value = appSettings.kwhPrice;
+                if ($('cfg-printer-watts')) $('cfg-printer-watts').value = appSettings.printerWatts;
+                if ($('cfg-wear-percent')) $('cfg-wear-percent').value = appSettings.wearPercent;
+                if ($('cfg-currency')) $('cfg-currency').value = appSettings.currency;
+                renderFilamentsEditor();
+                manualPriceMode = null;
+                liveSplitsOverridden = false;
+                calculatePrice();
+                renderSavedQuotesAndVault();
+                showToast('Valores restaurados', '🔄');
+            }
+
+            // =========================================================================
+            // DELEGACIÓN GLOBAL DE CLICS (RESPALDO INFALIBLE PARA LA TUERCA Y MODALES)
+            // =========================================================================
+            document.addEventListener('click', function (e) {
+                const target = e.target;
+                if (!target || typeof target.closest !== 'function') return;
+
+                if (target.closest('#openSettingsBtn') || target.closest('[data-open-settings]')) {
+                    openSettingsModal(e);
+                    return;
+                }
+
+                if (target.closest('#close-settings-btn') || target.closest('#cancel-settings-btn') || target.closest('[data-close-settings]')) {
+                    closeSettingsModal(e);
+                    return;
+                }
+
+                const settingsModal = $('settingsModal');
+                if (settingsModal && target === settingsModal) {
+                    closeSettingsModal(e);
+                }
+            }, true);
+
+            // =========================================================================
+            // INICIALIZACIÓN SEGURA DE EVENTOS Y ESTADO
+            // =========================================================================
+            function initApp() {
+                if (isInitialized) return;
+                isInitialized = true;
+
+                try {
+                    updateCurrencyPrefixes();
+                    syncDivisionLabelsUI();
+                    syncBoxPercentagesUI();
+                    populateMaterials('pla');
+                } catch (err) {
+                    appSettings = cloneDefaultSettings();
+                    populateMaterials('pla');
+                }
+
                 // Sincronización bidireccional del slider y campo numérico de Margen de Ganancia (%)
                 const profitSlider = $('profit-margin');
                 const profitNum = $('profit-margin-number');
@@ -1264,7 +2095,89 @@
                 });
 
                 // Desglose interno plegable
-// ... existing code ... -->
+                $('toggle-breakdown-btn')?.addEventListener('click', () => {
+                    const content = $('breakdown-content');
+                    const chevron = $('breakdown-chevron');
+                    const btn = $('toggle-breakdown-btn');
+                    if (!content) return;
+                    const isHidden = content.classList.toggle('hidden');
+                    if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+                    if (chevron) chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+                });
+
+                // Selector de modo de reparto (% vs Costos reales)
+                $('mode-pct-btn')?.addEventListener('click', () => {
+                    appSettings.splitMode = 'percentage';
+                    liveSplitsOverridden = false;
+                    saveSettingsToStorage();
+                    updateSplitModeUI();
+                    calculatePrice();
+                });
+
+                $('mode-cost-btn')?.addEventListener('click', () => {
+                    appSettings.splitMode = 'cost';
+                    liveSplitsOverridden = false;
+                    saveSettingsToStorage();
+                    updateSplitModeUI();
+                    calculatePrice();
+                });
+
+                // Edición de porcentajes por caja
+                const pctInputMap = {
+                    'pct-input-energy': 'energia',
+                    'pct-input-filament': 'filamento',
+                    'pct-input-pension': 'pension',
+                    'pct-input-extra': 'extra'
+                };
+                Object.keys(pctInputMap).forEach(id => {
+                    const el = $(id);
+                    const key = pctInputMap[id];
+                    if (!el) return;
+                    el.addEventListener('input', () => {
+                        appSettings.splitMode = 'percentage';
+                        appSettings.boxPercentages[key] = Math.max(0, parseFloat(el.value) || 0);
+                        liveSplitsOverridden = false;
+                        saveSettingsToStorage();
+                        updateSplitModeUI();
+                        calculatePrice();
+                    });
+                });
+
+                // Botón Ajustar Extra al 100%
+                $('auto-balance-extra-btn')?.addEventListener('click', () => {
+                    const p = appSettings.boxPercentages;
+                    const sumFirstThree = (Number(p.energia) || 0) + (Number(p.filamento) || 0) + (Number(p.pension) || 0);
+                    const remainingForExtra = Math.max(0, Math.round((100 - sumFirstThree) * 100) / 100);
+                    p.extra = remainingForExtra;
+                    appSettings.splitMode = 'percentage';
+                    liveSplitsOverridden = false;
+                    saveSettingsToStorage();
+                    syncBoxPercentagesUI();
+                    calculatePrice();
+                    showToast('Extra ajustado al ' + remainingForExtra + '% (Total 100%)', '⚖️');
+                });
+
+                // Edición sincronizada de nombres de las 4 divisiones
+                document.querySelectorAll('.div-label-input').forEach(input => {
+                    input.addEventListener('input', () => {
+                        const key = input.getAttribute('data-div-key');
+                        if (!key) return;
+                        appSettings.divisionLabels[key] = input.value;
+                        document.querySelectorAll('.div-label-input[data-div-key="' + key + '"]').forEach(other => {
+                            if (other !== input) other.value = input.value;
+                        });
+                    });
+                    input.addEventListener('change', () => {
+                        const key = input.getAttribute('data-div-key');
+                        if (!key) return;
+                        const clean = input.value.trim() || DEFAULT_DIVISION_LABELS[key];
+                        appSettings.divisionLabels[key] = clean;
+                        saveSettingsToStorage();
+                        syncDivisionLabelsUI();
+                        renderSavedQuotesAndVault();
+                    });
+                });
+
                 const liveIds = [
                     'materialSelect',
                     'weight-grams',
@@ -1289,7 +2202,38 @@
                 });
 
                 ['split-energy-input', 'split-filament-input', 'split-pension-input', 'split-extra-input'].forEach(id => {
-// ... existing code ... -->
+                    $(id)?.addEventListener('input', () => {
+                        liveSplitsOverridden = true;
+                        calculatePrice();
+                    });
+                });
+
+                $('reset-live-splits-btn')?.addEventListener('click', () => {
+                    liveSplitsOverridden = false;
+                    calculatePrice();
+                    showToast('Divisiones recalculadas', '🔄');
+                });
+
+                $('qty-minus')?.addEventListener('click', () => {
+                    const qInput = $('quantity-input');
+                    if (!qInput) return;
+                    const current = parseInt(qInput.value, 10) || 1;
+                    if (current > 1) {
+                        qInput.value = current - 1;
+                        liveSplitsOverridden = false;
+                        calculatePrice();
+                    }
+                });
+
+                $('qty-plus')?.addEventListener('click', () => {
+                    const qInput = $('quantity-input');
+                    if (!qInput) return;
+                    const current = parseInt(qInput.value, 10) || 1;
+                    qInput.value = current + 1;
+                    liveSplitsOverridden = false;
+                    calculatePrice();
+                });
+
                 $('reset-calc-btn')?.addEventListener('click', () => {
                     if ($('project-name')) $('project-name').value = '';
                     if ($('weight-grams')) $('weight-grams').value = '';
@@ -1306,4 +2250,53 @@
                 });
 
                 $('save-quote-btn')?.addEventListener('click', handleSaveQuote);
-// ... existing code ... -->
+                $('copy-quote-btn')?.addEventListener('click', copyQuoteToClipboard);
+
+                // Control de caja y modal de retiro
+                document.querySelectorAll('.open-withdraw-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const key = btn.getAttribute('data-withdraw-key');
+                        if (key) openWithdrawModal(key);
+                    });
+                });
+
+                $('close-withdraw-btn')?.addEventListener('click', closeWithdrawModal);
+                $('cancel-withdraw-btn')?.addEventListener('click', closeWithdrawModal);
+                $('withdraw-modal')?.addEventListener('click', (e) => {
+                    if (e.target === $('withdraw-modal')) closeWithdrawModal();
+                });
+                $('confirm-withdraw-btn')?.addEventListener('click', handleConfirmWithdraw);
+                $('apply-exact-balance-btn')?.addEventListener('click', handleSetExactBalance);
+
+                // Eventos internos del Modal de Ajustes (la tuerca)
+                $('openSettingsBtn')?.addEventListener('click', openSettingsModal);
+                $('close-settings-btn')?.addEventListener('click', closeSettingsModal);
+                $('cancel-settings-btn')?.addEventListener('click', closeSettingsModal);
+
+                $('add-filament-btn')?.addEventListener('click', () => {
+                    syncDraftFilamentsFromDOM();
+                    appSettings.filaments.push({
+                        id: 'mat_' + Date.now(),
+                        name: 'Nuevo Filamento',
+                        pricePerKg: 25000
+                    });
+                    renderFilamentsEditor();
+                });
+
+                $('save-settings-btn')?.addEventListener('click', handleSaveSettings);
+                $('restore-defaults-btn')?.addEventListener('click', handleRestoreDefaults);
+
+                calculatePrice();
+                renderSavedQuotesAndVault();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+            window.addEventListener('load', initApp);
+        })();
+    </script>
+</body>
+</html>
